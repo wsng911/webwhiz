@@ -15,12 +15,12 @@ import { createKnowledgebase, fetchKnowledgebaseCrawlData, fetchKnowledgebaseDet
 import { ProductSetupData, DocsKnowledgeData } from "../../types/knowledgebase.type";
 
 
-export const CreateChatBots = () => {
+export const 创建ChatBots = () => {
 	const toast = useToast();
 	const history = useHistory();
 	const [primaryButtonLabel, setPrimaryButtonLabel] = React.useState("Verify pages");
-	const [isSubmitting, setIsSubmitting] = React.useState<boolean>(false);
-	const [isSecondaryBtnSubmitting, setIsSecondaryBtnSubmitting] = React.useState<boolean>(false);
+	const [is提交ting, setIs提交ting] = React.useState<boolean>(false);
+	const [isSecondaryBtn提交ting, setIsSecondaryBtn提交ting] = React.useState<boolean>(false);
 	const [knowledgeBaseId, setKnowledgeBaseId] = React.useState<string>('');
 	const [savingStep, setSavingStep] = React.useState<string>('CRAWL');
 
@@ -30,7 +30,7 @@ export const CreateChatBots = () => {
 
 	const [docsDataLoading, setDocsDataLoading] = React.useState<boolean>(false);
 	const [docsData, setDocsData] = React.useState<any>();
-	const [isUploadingDocs, setIsUploadingDocs] = React.useState<boolean>(false);
+	const [is上传ingDocs, setIs上传ingDocs] = React.useState<boolean>(false);
 
 	const [crawlDataLoading, setIrawlDataLoading] = React.useState<boolean>(false);
 	const getCrawlDataPagination = React.useCallback(async (pageNo: number) => {
@@ -72,7 +72,7 @@ export const CreateChatBots = () => {
 	}, [defaultCrauledData]);
 
 	const handlePrimaryButtonClick = React.useCallback(async (payLoad: ProductSetupData) => {
-		setIsSubmitting(true);
+		setIs提交ting(true);
 		setProductSetupLoadingText('Creating Knowledgebase...');
 
 		try {
@@ -85,7 +85,7 @@ export const CreateChatBots = () => {
 			let _docsData:DocsKnowledgeData;
 
 			if (payLoad.files?.length && payLoad.files.length > 0) {
-				setIsUploadingDocs(true);
+				setIs上传ingDocs(true);
 				for (const file of payLoad.files) {
 					try {
 						await addTrainingDoc(response.data._id, file);
@@ -98,7 +98,7 @@ export const CreateChatBots = () => {
 						});
 					}
 				}
-				setIsUploadingDocs(false);
+				setIs上传ingDocs(false);
 
 				setDocsDataLoading(true);
 				const _docsDataResponse = await fetchKnowledgebaseCrawlDataForDocs(response.data._id, 1);
@@ -123,7 +123,7 @@ export const CreateChatBots = () => {
 					await generateEmbeddings(chatBotId);
 				} else if (details.data.status === 'CRAWL_ERROR' || details.data.status === 'EMBEDDING_ERROR' || (details.data.websiteData === null && (_docsData === undefined || _docsData.docs.length === 0))) {
 					clearInterval(interval);
-					setIsSubmitting(false);
+					setIs提交ting(false);
 					toast({
 						title: `Oops! Something went wrong`,
 						status: "error",
@@ -144,7 +144,7 @@ export const CreateChatBots = () => {
 					}
 					setDefaultCrauledData(_data)
 
-					setIsSubmitting(false);
+					setIs提交ting(false);
 					toast({
 						title: `Successfully created your chatbot`,
 						status: "success",
@@ -154,7 +154,7 @@ export const CreateChatBots = () => {
 				}
 			}, 2000);
 		} catch (error) {
-			setIsSubmitting(false);
+			setIs提交ting(false);
 			setDocsDataLoading(false);
 			const errorData = error?.response?.data?.message
 			toast({
@@ -168,7 +168,7 @@ export const CreateChatBots = () => {
 	// TODO: remove if unused
 	/*
 	const handlePrimaryButtonClick = React.useCallback(async (payLoad: ProductSetupData) => {
-		setIsSubmitting(true);
+		setIs提交ting(true);
 		console.log('payload', payLoad)
 
 		if(savingStep ==='CRAWL') {
@@ -179,7 +179,7 @@ export const CreateChatBots = () => {
 				setKnowledgeBaseId(response.data._id);
 
 				if (payLoad.files?.length && payLoad.files.length > 0) {
-					setIsUploadingDocs(true);
+					setIs上传ingDocs(true);
 					for (const file of payLoad.files) {
 						try {
 							await addTrainingDoc(response.data._id, file);
@@ -187,7 +187,7 @@ export const CreateChatBots = () => {
 							console.log('error', error)
 						}
 					}
-					setIsUploadingDocs(false);
+					setIs上传ingDocs(false);
 
 
 					setDocsDataLoading(true);
@@ -216,8 +216,8 @@ export const CreateChatBots = () => {
 						}
 
 						setDefaultCrauledData(_data)
-						setIsSubmitting(false);
-						setPrimaryButtonLabel('Create Chatbot');
+						setIs提交ting(false);
+						setPrimaryButtonLabel('创建 Chatbot');
 
 
 						setSavingStep('EMBED');
@@ -228,7 +228,7 @@ export const CreateChatBots = () => {
 						
 					} else if ( details.data.status === 'CRAWL_ERROR') {
 						clearInterval(interval);
-						setIsSubmitting(false);
+						setIs提交ting(false);
 						setPrimaryButtonLabel('Verify pages');
 						setKnowledgeBaseId('');
 						toast({
@@ -241,7 +241,7 @@ export const CreateChatBots = () => {
 
 				
 			} catch (error) {
-				setIsSubmitting(false);
+				setIs提交ting(false);
 				const errorData = error?.response?.data?.message
 				toast({
 					title:  (errorData) || 'Oops! Something went wrong',
@@ -262,7 +262,7 @@ export const CreateChatBots = () => {
 					
 					if ( details.data.status === 'EMBEDDING_ERROR') {
 						clearInterval(interval);
-						setIsSubmitting(false);
+						setIs提交ting(false);
 						toast({
 							title: `Oops! Something went wrong`,
 							status: "error",
@@ -270,7 +270,7 @@ export const CreateChatBots = () => {
 						});
 					} else if(details.data.status === 'READY') {
 						clearInterval(interval);
-						setIsSubmitting(false);
+						setIs提交ting(false);
 						toast({
 							title: `Successfully created your chatbot`,
 							status: "success",
@@ -282,7 +282,7 @@ export const CreateChatBots = () => {
 
 				
 			} catch (error) {
-				setIsSubmitting(false);
+				setIs提交ting(false);
 				setDocsDataLoading(false);
 				const errorData = error?.response?.data?.message
 				toast({
@@ -298,8 +298,8 @@ export const CreateChatBots = () => {
 	// TODO: remove if unused
 	const handleSecondaryButtonClick = React.useCallback(async (payLoad: ProductSetupData, hasWebsiteDataChanged: boolean) => {
 		console.log('payload', payLoad)
-		setIsSubmitting(true);
-		setIsSecondaryBtnSubmitting(true);
+		setIs提交ting(true);
+		setIsSecondaryBtn提交ting(true);
 		
 		try {
 			setProductSetupLoadingText('Crawling your website data... This may take some time based on the amount of the data...');
@@ -314,7 +314,7 @@ export const CreateChatBots = () => {
 			}
 
 			if (payLoad.files?.length && payLoad.files.length > 0) {
-				setIsUploadingDocs(true);
+				setIs上传ingDocs(true);
 				for (const file of payLoad.files) {
 					try {
 						await addTrainingDoc(knowledgeBaseId, file);
@@ -322,7 +322,7 @@ export const CreateChatBots = () => {
 						console.log('error', error)
 					}
 				}
-				setIsUploadingDocs(false);
+				setIs上传ingDocs(false);
 				setDocsDataLoading(true);
 				const _docsDataResponse = await fetchKnowledgebaseCrawlDataForDocs(knowledgeBaseId, 1); 
 				const _docsData: DocsKnowledgeData = {
@@ -352,9 +352,9 @@ export const CreateChatBots = () => {
 					}
 					
 					
-					setPrimaryButtonLabel('Create Chatbot');
-					setIsSecondaryBtnSubmitting(false);
-					setIsSubmitting(false);
+					setPrimaryButtonLabel('创建 Chatbot');
+					setIsSecondaryBtn提交ting(false);
+					setIs提交ting(false);
 					setDefaultCrauledData(_data)
 					setSavingStep('EMBED');
 					//Training ChatGPT with your website data...
@@ -364,8 +364,8 @@ export const CreateChatBots = () => {
 					
 				} else if ( details.data.status === 'CRAWL_ERROR') {
 					clearInterval(interval);
-					setIsSubmitting(false);
-					setIsSecondaryBtnSubmitting(false);
+					setIs提交ting(false);
+					setIsSecondaryBtn提交ting(false);
 					setPrimaryButtonLabel('Verify pages');
 					setKnowledgeBaseId('');
 					toast({
@@ -378,9 +378,9 @@ export const CreateChatBots = () => {
 
 			
 		} catch (error) {
-			setIsSubmitting(false);
+			setIs提交ting(false);
 			setDocsDataLoading(false);
-			setIsSecondaryBtnSubmitting(false);
+			setIsSecondaryBtn提交ting(false);
 			const errorData = error?.response?.data?.message
 			toast({
 				title:  (errorData) || 'Oops! Something went wrong',
@@ -397,23 +397,23 @@ export const CreateChatBots = () => {
 				onCrawlDataPaginationClick={getCrawlDataPagination}
 				onDocsDataPaginationClick={getDocsDataPagination}
 				crawlDataLoading={crawlDataLoading}
-				isSubmitting={isSubmitting}
-				disableTabs={isSubmitting}
+				is提交ting={is提交ting}
+				disableTabs={is提交ting}
 				onTabsChange={() => {}}
-				isSecondaryBtnSubmitting={isSecondaryBtnSubmitting}
+				isSecondaryBtn提交ting={isSecondaryBtn提交ting}
 				// showSecondaryButton={savingStep === 'EMBED'}
 				loadingText={productSetupLoadingText}
-				disableSubmitBtnByDefault
-				primaryButtonLabel={"Create Chatbot"}
+				disable提交BtnByDefault
+				primaryButtonLabel={"创建 Chatbot"}
 				secondaryBtnLabel={"Update paths"}
 				onPrimaryBtnClick={handlePrimaryButtonClick}
 				onSecondaryBtnClick={handleSecondaryButtonClick}
 				docsData={docsData}
-				isUploadingDocs={isUploadingDocs}
+				is上传ingDocs={is上传ingDocs}
 				docsDataLoading={docsDataLoading}
 			/>
 		);
-	}, [crawlDataLoading, defaultCrauledData, docsData, docsDataLoading, getCrawlDataPagination, getDocsDataPagination, handlePrimaryButtonClick, handleSecondaryButtonClick, isSecondaryBtnSubmitting, isSubmitting, isUploadingDocs, productSetupLoadingText]);
+	}, [crawlDataLoading, defaultCrauledData, docsData, docsDataLoading, getCrawlDataPagination, getDocsDataPagination, handlePrimaryButtonClick, handleSecondaryButtonClick, isSecondaryBtn提交ting, is提交ting, is上传ingDocs, productSetupLoadingText]);
 
 	const getMainComponent = React.useCallback(() => {
 		return (

@@ -4,7 +4,7 @@ interface IconProps extends HTMLAttributes<SVGElement> {
   width?: number;
   height?: number;
 }
-export const DeleteIcon = ({
+export const 删除Icon = ({
   width = 18,
   height = 18,
   ...restProps

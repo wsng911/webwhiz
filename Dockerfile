@@ -1,38 +1,16 @@
-###################
-# BUILD FOR PRODUCTION
-###################
-
-FROM node:18-alpine As build
-
-WORKDIR /usr/src/app
-
-COPY --chown=node:node package*.json yarn.lock ./
-
-RUN yarn install
-
-COPY --chown=node:node . .
-
-# Set NODE_ENV environment variable
-ENV NODE_ENV production
-
-# Run the build command which creates the production bundle
-RUN yarn run build
-
-# Remove the existing node_modules and install only production deps
-RUN rm -rf node_modules && yarn install --production
-
-USER node
-
-###################
-# PRODUCTION
-###################
-
-FROM node:18-alpine As production
-
-# Copy the bundled code from the build stage to the production image
-COPY --chown=node:node --from=build /usr/src/app/node_modules ./node_modules
-COPY --chown=node:node --from=build /usr/src/app/dist ./dist
-COPY --chown=node:node .env.docker .env
-
-# Start the server using the production build
-CMD [ "node", "dist/main.js" ]
+FROM node:18-alpine AS builder
+WORKDIR /app
+RUN apk add --no-cache git && git config --global user.email "dev@example.com" && git config --global user.name "dev"
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN git init && git add -A && git commit -m "init" || true
+RUN npm run build
+FROM node:18-alpine
+WORKDIR /app
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json ./
+ENV NODE_ENV=production PORT=3000
+EXPOSE 3000
+CMD ["node","dist/index.js"]

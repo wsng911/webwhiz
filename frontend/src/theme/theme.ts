@@ -4,7 +4,7 @@
 import { extendTheme, ThemeConfig } from '@chakra-ui/react';
 import { mode } from '@chakra-ui/theme-tools';
 
-// 2. Add your color mode config
+// 2. 添加 your color mode config
 const config: ThemeConfig = {
 	initialColorMode: 'light',
 	useSystemColorMode: false,

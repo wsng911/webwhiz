@@ -1,8 +1,7 @@
 {
   "name": "backend",
   "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "description": "基于网站内容的 AI 知识库聊天",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {

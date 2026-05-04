@@ -44,7 +44,7 @@ const Integrations = ({ chatbotId }: IntegrationsProps) => {
                                 window.open(`${baseURL}/slack/install?webwhizKbId=${chatbotId}`, '_blank');
                             }}
                         >
-                            Add to Slack
+                            添加 to Slack
                         </Button>
                     </Box>
                 </HStack>

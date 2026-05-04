@@ -6,16 +6,16 @@ import {
 
 
 import { GoogleIcon } from '../../components/Icons/Google';
-import { useGoogleLogin } from '@react-oauth/google';
+import { useGoogle登录 } from '@react-oauth/google';
 
-interface LoginWithGoogleProps {
+interface 登录WithGoogleProps {
 	responseGoogleSuccess: (googleResponse: any) => void;
 	responseGoogleFailure: (error: any) => void;
 	buttonText: string;
 }
 
-const LoginWithGoogle = (
-	{ responseGoogleSuccess, responseGoogleFailure, buttonText }: LoginWithGoogleProps
+const 登录WithGoogle = (
+	{ responseGoogleSuccess, responseGoogleFailure, buttonText }: 登录WithGoogleProps
 ) => {
 
 
@@ -30,7 +30,7 @@ const LoginWithGoogle = (
 	}, [responseGoogleFailure])
 
 
-	const googleSignIn = useGoogleLogin({
+	const googleSignIn = useGoogle登录({
 		onSuccess: handleResponseGoogleSuccess,
 		onError: handleResponseGoogleFailure
 	});
@@ -46,4 +46,4 @@ const LoginWithGoogle = (
 	);
 };
 
-export default LoginWithGoogle;
+export default 登录WithGoogle;

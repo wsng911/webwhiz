@@ -22,14 +22,14 @@ import {
 import SignUp from './containers/SignUp/SignUp';
 import axios from 'axios';
 import { removeAuthenticationDetails, setAuthDetails } from './utils/authUtils';
-import Login from './containers/Login/Login';
-import { PrivateRoute } from './components/PrivateRoute/PrivateRoute';
+import 登录 from './containers/登录/登录';
+import { 私有Route } from './components/私有Route/私有Route';
 import { App } from './containers/App/App';
-import { CreateChatBots } from './containers/CreateChatBots/CreateChatBots';
-import EditChatbot from './containers/EditChatbot/EditChatbot';
+import { 创建ChatBots } from './containers/创建ChatBots/创建ChatBots';
+import 编辑Chatbot from './containers/编辑Chatbot/编辑Chatbot';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { GOOGLE_AUTH_ID } from './config';
-import { ConfirmationProvider } from './providers/providers';
+import { 确认ationProvider } from './providers/providers';
 
 interface AppState {
 	isAuthenticated: boolean;
@@ -70,13 +70,13 @@ export class Base extends React.Component<AppProps, AppState> {
 			setAuthDetails(token as string);
 		}
 	}
-	onLoginIn = (token: string) => {
+	on登录In = (token: string) => {
 		setAuthDetails(token as string);
 		this.setState({
 			isAuthenticated: true,
 		});
 	};
-	onLoginOut = () => {
+	on登录Out = () => {
 		removeAuthenticationDetails();
 		this.setState({
 			isAuthenticated: false,
@@ -86,40 +86,40 @@ export class Base extends React.Component<AppProps, AppState> {
 	getAppRoutes = () => {
 		return <Box>
 			<Grid minH='100vh'>
-				<ConfirmationProvider>
+				<确认ationProvider>
 					<Router>
 						<Switch>
 							<Route path='/sign-up'>
-								<SignUp onSignUp={this.onLoginIn} />
+								<SignUp onSignUp={this.on登录In} />
 							</Route>
 							<Route path='/login'>
-								<Login onLoginIn={this.onLoginIn} />
+								<登录 on登录In={this.on登录In} />
 							</Route>
-							<PrivateRoute
+							<私有Route
 								isAuthenticated={this.state.isAuthenticated}
 								path='/app/create-chatbot'
-								component={CreateChatBots}
-							></PrivateRoute>
-							<PrivateRoute
+								component={创建ChatBots}
+							></私有Route>
+							<私有Route
 								isAuthenticated={this.state.isAuthenticated}
 								path='/app/edit-chatbot/:chatbotId/:step/'
-								component={EditChatbot}
-							></PrivateRoute>
-							<PrivateRoute
+								component={编辑Chatbot}
+							></私有Route>
+							<私有Route
 								isAuthenticated={this.state.isAuthenticated}
 								path='/app'
-								onLoginOut={this.onLoginOut}
+								on登录Out={this.on登录Out}
 								component={App}
-							></PrivateRoute>
-							<PrivateRoute
+							></私有Route>
+							<私有Route
 								path='/'
 								isAuthenticated={this.state.isAuthenticated}
-								onLoginOut={this.onLoginOut}
+								on登录Out={this.on登录Out}
 								component={App}
-							></PrivateRoute>
+							></私有Route>
 						</Switch>
 					</Router>
-				</ConfirmationProvider>
+				</确认ationProvider>
 			</Grid>
 		</Box>
 	}

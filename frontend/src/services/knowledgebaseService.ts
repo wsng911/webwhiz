@@ -118,34 +118,34 @@ export async function updateDefaultAnswer(id:string, defaultAnswer: string): Pro
 		url: `knowledgebase/${id}/default_answer`,
 	});
 }
-export async function updateAdminEmail(id:string, adminEmail: string): Promise<AxiosResponse<Knowledgebase[]>> {
+export async function updateAdmin邮箱(id:string, admin邮箱: string): Promise<AxiosResponse<Knowledgebase[]>> {
 	return await axios({
 		baseURL: baseURL,
 		method: 'put',
 		data: {
-			email: adminEmail
+			email: admin邮箱
 		},
 		url: `knowledgebase/${id}/admin_email`,
 	});
 }
 
-export async function updateModelName(id: string, modelName: string): Promise<AxiosResponse<Knowledgebase[]>> {
+export async function updateModel名称(id: string, model名称: string): Promise<AxiosResponse<Knowledgebase[]>> {
 	return await axios({
 		baseURL: baseURL,
 		method: 'put',
 		data: {
-			model: modelName
+			model: model名称
 		},
 		url: `knowledgebase/${id}/model`,
 	});
 }
 
-export async function updateChatbotName(id: string, chatbotName: string): Promise<AxiosResponse<string>> {
+export async function updateChatbot名称(id: string, chatbot名称: string): Promise<AxiosResponse<string>> {
 	return await axios({
 		baseURL: baseURL,
 		method: 'put',
 		data: {
-			name: chatbotName
+			name: chatbot名称
 		},
 		url: `knowledgebase/${id}/name`,
 	});

@@ -13,10 +13,10 @@ import {
   useToast,
   VStack,
 } from '@chakra-ui/react';
-import styles from './SettingsGeneral.module.scss';
+import styles from './设置General.module.scss';
 import { getUserProfile, setOpenAIKey } from '../../services/userServices';
 
-export const SettingsGeneral = () => {
+export const 设置General = () => {
   const toast = useToast();
   const [isLoading, setIsLoading] = React.useState<boolean>();
   const [isApiKeyLoading, setIsApiKeyLoading] = React.useState<boolean>();
@@ -41,7 +41,7 @@ export const SettingsGeneral = () => {
     fetchData();
   }, []);
 
-  const handleApiKeySave = React.useCallback(async () => {
+  const handleApiKey保存 = React.useCallback(async () => {
     try {
       setIsLoading(true);
       if (!apiKey.includes('**')) {
@@ -82,14 +82,14 @@ export const SettingsGeneral = () => {
       <VStack spacing="8">
         <Flex direction={'column'} w="100%">
           <Box>
-            <Heading className={styles.heading} size="md">
+            <Heading class名称={styles.heading} size="md">
               OpenAI API key
             </Heading>
-            <Text className={styles.subHeading} mb="2">
+            <Text class名称={styles.subHeading} mb="2">
 				We securely encrypt your API key. Once encrypted, you cannot view the original key in your WebWhiz account.
 				However, you can always replace it.
             </Text>
-            <Text className={styles.subHeading} mb="6">
+            <Text class名称={styles.subHeading} mb="6">
 				If the API key is invalid, WebWhiz will use its default API key. Please note that if your plan requires your own API key for brand removal, branding will be displayed if the API key is empty or invalid.
             </Text>
           </Box>
@@ -107,9 +107,9 @@ export const SettingsGeneral = () => {
               isLoading={isLoading}
 			  isDisabled={isApiKeyLoading}
               loadingText={'Saving...'}
-              onClick={handleApiKeySave}
+              onClick={handleApiKey保存}
             >
-              Save
+              保存
             </Button>
           </HStack>
         </Flex>
@@ -117,7 +117,7 @@ export const SettingsGeneral = () => {
         <Flex direction={'column'} w="100%">
           <Box>
             <Flex alignItems="center" justifyContent="space-between">
-              <Heading className={styles.heading} size="md">
+              <Heading class名称={styles.heading} size="md">
                 Use your own API key
               </Heading>
               <Switch
@@ -131,7 +131,7 @@ export const SettingsGeneral = () => {
                 size="md"
               />
             </Flex>
-            <Text className={styles.subHeading}>
+            <Text class名称={styles.subHeading}>
 			If turned off, or if the API key is invalid, WebWhiz will use its default API key. Please note that if your plan requires your own API key for brand removal, branding will be displayed when this option is off.
             </Text>
           </Box>

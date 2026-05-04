@@ -2,7 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { Box, Spinner, Flex, VStack, HStack, Text, Heading, Divider, AbsoluteCenter } from '@chakra-ui/react';
 import { ChatSessionDetail } from '../../types/knowledgebase.type';
 import { ChatBubble } from './ChatBubble';
-import { getBrowserName, getLlmModelUsed } from '../../utils/commonUtils';
+import { getBrowser名称, getLlmModelUsed } from '../../utils/commonUtils';
 import { format } from 'date-fns';
 import styles from "./ChatWindow.module.scss";
 import TextareaAutosize from 'react-textarea-autosize'
@@ -12,14 +12,14 @@ type ChatWindowProps = {
     isMessagesLoading?: boolean;
     userData: any;
     chatData?: ChatSessionDetail;
-    onChatReply: (sessionId: string, msg: string) => void
+    onChat回复: (sessionId: string, msg: string) => void
 };
 
 export const ChatWindow = ({
     chatData,
     isMessagesLoading,
     userData,
-    onChatReply
+    onChat回复
 }: ChatWindowProps) => {
     const chatListRef = useRef<HTMLDivElement | null>(null);
     const inputRef = useRef<HTMLTextAreaElement | null>(null)
@@ -34,13 +34,13 @@ export const ChatWindow = ({
             e.preventDefault();
             const target = e.target as HTMLTextAreaElement;
             if (target.value) {
-                handleSubmit();
+                handle提交();
             }
         }
     }
 
-    const handleSubmit = () => {
-        chatData && onChatReply(chatData?._id, question)
+    const handle提交 = () => {
+        chatData && onChat回复(chatData?._id, question)
         setQuestion('')
     }
     useEffect(() => {
@@ -58,9 +58,9 @@ export const ChatWindow = ({
         if (!userData || !chatData) return null;
         return (
             <Box >
-                <VStack alignItems={"start"} className={styles.meta} spacing="3" pb="4" mb="4" borderBottom="1px solid" borderColor="gray.100">
-                    <HStack className={styles.metaItemGroup} fontSize="sm" color="gray.500" spacing={4}>
-                        <Flex className={styles.metaItem}>
+                <VStack alignItems={"start"} class名称={styles.meta} spacing="3" pb="4" mb="4" borderBottom="1px solid" borderColor="gray.100">
+                    <HStack class名称={styles.metaItemGroup} fontSize="sm" color="gray.500" spacing={4}>
+                        <Flex class名称={styles.metaItem}>
                             <svg
                                 width="18"
                                 height="18"
@@ -80,7 +80,7 @@ export const ChatWindow = ({
                                 {format(new Date(chatData.updatedAt), 'yyy-MM-dd, iiii')}
                             </Text>
                         </Flex>
-                        <Flex className={styles.metaItem}>
+                        <Flex class名称={styles.metaItem}>
                             <svg
                                 width="18"
                                 height="18"
@@ -99,7 +99,7 @@ export const ChatWindow = ({
 
                             <Text>{format(new Date(chatData.updatedAt), 'hh:mm aaa	')}</Text>
                         </Flex>
-                        <Flex className={styles.metaItem}>
+                        <Flex class名称={styles.metaItem}>
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="18"
@@ -120,8 +120,8 @@ export const ChatWindow = ({
                             <Text>{getLlmModelUsed(chatData.model)}</Text>
                         </Flex>
                     </HStack>
-                    <HStack className={styles.metaItemGroup} fontSize="sm" color="gray.500" spacing={4}>
-                        <Flex className={styles.metaItem}>
+                    <HStack class名称={styles.metaItemGroup} fontSize="sm" color="gray.500" spacing={4}>
+                        <Flex class名称={styles.metaItem}>
                             <svg
                                 width="18"
                                 height="18"
@@ -137,9 +137,9 @@ export const ChatWindow = ({
                                     strokeLinejoin="round"
                                 ></path>
                             </svg>{' '}
-                            <Text>{getBrowserName(userData.userAgent)}</Text>
+                            <Text>{getBrowser名称(userData.userAgent)}</Text>
                         </Flex>
-                        {userData.email ? <Flex className={styles.metaItem}>
+                        {userData.email ? <Flex class名称={styles.metaItem}>
                             <svg
                                 width="18"
                                 height="18"
@@ -251,9 +251,9 @@ export const ChatWindow = ({
                         );
                     })}
             </Box>
-            {chatData && isManualChat && (permissions.get().isOwner || permissions.get().isAdmin || permissions.get().isEditor) ? <Box className="chat-input-wrap" style={{ position: 'absolute' }} w={'100%'} bottom={0} bgColor={'white'} overflow={'hidden'} >
-                <TextareaAutosize ref={inputRef} autoFocus value={question} onChange={handleChatChange} onKeyDown={handleKeyDown} rows={1} className="chat-input textarea js-auto-size" id="chat-input" placeholder="Type your message" />
-                <button onClick={handleSubmit} className="chat-submit-btn" type="submit"><svg width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            {chatData && isManualChat && (permissions.get().isOwner || permissions.get().isAdmin || permissions.get().is编辑or) ? <Box class名称="chat-input-wrap" style={{ position: 'absolute' }} w={'100%'} bottom={0} bgColor={'white'} overflow={'hidden'} >
+                <TextareaAutosize ref={inputRef} autoFocus value={question} onChange={handleChatChange} onKeyDown={handleKeyDown} rows={1} class名称="chat-input textarea js-auto-size" id="chat-input" placeholder="Type your message" />
+                <button onClick={handle提交} class名称="chat-submit-btn" type="submit"><svg width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path fillRule="evenodd" clipRule="evenodd" d="M4.394 14.7L13.75 9.3c1-.577 1-2.02 0-2.598L4.394 1.299a1.5 1.5 0 00-2.25 1.3v3.438l4.059 1.088c.494.132.494.833 0 .966l-4.06 1.087v4.224a1.5 1.5 0 002.25 1.299z" style={{ fill: '#000' }}></path>
                 </svg></button>
             </Box> : null}

@@ -14,7 +14,7 @@ import { formatDistance } from "date-fns";
 import { NoDataOfflineMessages } from "../../components/Icons/noData/NoDataOfflineMessages";
 import styles from './OfflineMessages.module.scss';
 
-import classNames from 'classnames';
+import class名称s from 'classnames';
 import { Paginator } from "../../widgets/Paginator/Paginator";
 import { OfflineMessagePagination, OfflineMessage } from "../../types/knowledgebase.type";
 
@@ -77,37 +77,37 @@ export const OfflineMessages = ({
 		<Flex w="100%">
 
 
-			<Box className={styles.listCont} pos="relative">
-				<Box className={styles.listContInner} pos="relative">
-					{isChatLoading && <Box className={styles.loadingCont}><Spinner /></Box>}
+			<Box class名称={styles.listCont} pos="relative">
+				<Box class名称={styles.listContInner} pos="relative">
+					{isChatLoading && <Box class名称={styles.loadingCont}><Spinner /></Box>}
 					{chatData.results.map((data) => (
-						<Box className={classNames(styles.listTab, {
+						<Box class名称={class名称s(styles.listTab, {
 							[styles.activeList]: selectedChatData && selectedChatData._id === data._id
 						})} shadow={'xs'} key={data._id} p="3">
 							<Box onClick={() => {
 								setSelectedChatData(data)
 							}}>
-								<Box className={styles.messageTime}>
+								<Box class名称={styles.messageTime}>
 									{getTimeAgo(data.createdAt)}
 								</Box>
-								<Text className={styles.messageStart} noOfLines={2}>
+								<Text class名称={styles.messageStart} noOfLines={2}>
 									{data.message}
 								</Text>
 							</Box>
 						</Box>
 					))}
 				</Box>
-				<Box mt="4" className={styles.pagination}>
+				<Box mt="4" class名称={styles.pagination}>
 					<Paginator onPageChange={handlePageClick} pageRangeDisplayed={5}
 						pageCount={chatData.pages} />
 				</Box>
 			</Box>
-			<Box w="50%" className={styles.chatDetailsCont}>
+			<Box w="50%" class名称={styles.chatDetailsCont}>
 
-				<Box className={classNames(styles.detailsQuestion)}>
-					<Box className={styles.detailsItemInner}>
-						<Box className={styles.detailsItem}>
-							<Flex className={styles.detailsItemValue}>
+				<Box class名称={class名称s(styles.detailsQuestion)}>
+					<Box class名称={styles.detailsItemInner}>
+						<Box class名称={styles.detailsItem}>
+							<Flex class名称={styles.detailsItemValue}>
 								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 									<path d="M3 20C5.33579 17.5226 8.50702 16 12 16C15.493 16 18.6642 17.5226 21 20M16.5 7.5C16.5 9.98528 14.4853 12 12 12C9.51472 12 7.5 9.98528 7.5 7.5C7.5 5.01472 9.51472 3 12 3C14.4853 3 16.5 5.01472 16.5 7.5Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 								</svg>
@@ -115,8 +115,8 @@ export const OfflineMessages = ({
 								{selectedChatData.name}
 							</Flex>
 						</Box>
-						<Box className={styles.detailsItem}>
-							<Flex className={styles.detailsItemValue}>
+						<Box class名称={styles.detailsItem}>
+							<Flex class名称={styles.detailsItemValue}>
 								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 									<path d="M2 7L10.1649 12.7154C10.8261 13.1783 11.1567 13.4097 11.5163 13.4993C11.8339 13.5785 12.1661 13.5785 12.4837 13.4993C12.8433 13.4097 13.1739 13.1783 13.8351 12.7154L22 7M6.8 20H17.2C18.8802 20 19.7202 20 20.362 19.673C20.9265 19.3854 21.3854 18.9265 21.673 18.362C22 17.7202 22 16.8802 22 15.2V8.8C22 7.11984 22 6.27976 21.673 5.63803C21.3854 5.07354 20.9265 4.6146 20.362 4.32698C19.7202 4 18.8802 4 17.2 4H6.8C5.11984 4 4.27976 4 3.63803 4.32698C3.07354 4.6146 2.6146 5.07354 2.32698 5.63803C2 6.27976 2 7.11984 2 8.8V15.2C2 16.8802 2 17.7202 2.32698 18.362C2.6146 18.9265 3.07354 19.3854 3.63803 19.673C4.27976 20 5.11984 20 6.8 20Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 								</svg>
@@ -124,8 +124,8 @@ export const OfflineMessages = ({
 								{selectedChatData.email}
 							</Flex>
 						</Box>
-						<Box className={classNames(styles.detailsItem, styles.detailsItemMessage)}>
-							<Box className={styles.detailsItemValue}>
+						<Box class名称={class名称s(styles.detailsItem, styles.detailsItemMessage)}>
+							<Box class名称={styles.detailsItemValue}>
 								{selectedChatData.message}
 							</Box>
 						</Box>

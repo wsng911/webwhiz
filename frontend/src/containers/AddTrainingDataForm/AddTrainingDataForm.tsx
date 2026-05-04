@@ -13,19 +13,19 @@ import {
 	FormHelperText,
 } from "@chakra-ui/react";
 import { updateTrainingData } from "../../services/knowledgebaseService";
-import MDEditor from "@uiw/react-md-editor";
+import MD编辑or from "@uiw/react-md-editor";
 
 
-export const AddTrainingDataForm = ({
+export const 添加TrainingDataForm = ({
 	selectedTrainingData,
 	knowledgeBaseId,
-	onSubmit,
+	on提交,
 }) => {
 
 	const [answer, setAnswer] = React.useState<string>(selectedTrainingData.content || '');
 	const [question, setQuestion] = React.useState<string>(selectedTrainingData.title || '');
 
-	const [isSubmitting, setIsSubmitting] = React.useState<boolean>(false);
+	const [is提交ting, setIs提交ting] = React.useState<boolean>(false);
 
 	React.useEffect(()=>{
 		setAnswer(selectedTrainingData.content)
@@ -40,18 +40,18 @@ export const AddTrainingDataForm = ({
 	const handleQuestionChange = React.useCallback((e) => {
 		setQuestion(e.target.value)
 	}, [])
-	const handleSubmit = React.useCallback(async (e) => {
+	const handle提交 = React.useCallback(async (e) => {
 		console.log('submit', answer, question)
-		setIsSubmitting(true)
+		setIs提交ting(true)
 		const data = ({
 			q: question,
 			a: answer,
 			_id: selectedTrainingData._id
 		});
 		await updateTrainingData(knowledgeBaseId, data)
-		setIsSubmitting(false)
-		onSubmit(data);
-	}, [answer, knowledgeBaseId, onSubmit, question, selectedTrainingData._id])
+		setIs提交ting(false)
+		on提交(data);
+	}, [answer, knowledgeBaseId, on提交, question, selectedTrainingData._id])
 
 	return (
 		<Box>
@@ -64,7 +64,7 @@ export const AddTrainingDataForm = ({
 			<FormControl mt={6}>
 				<FormLabel fontSize="sm">Data</FormLabel>
 				<Box data-color-mode="light">
-					<MDEditor height={200} value={answer} preview="edit" onChange={handleAnswerChange} />
+					<MD编辑or height={200} value={answer} preview="edit" onChange={handleAnswerChange} />
 				</Box>
 				<FormHelperText fontSize="smaller" color="gray.400">
 					One of the best option to add training data is using the question and answer format. For example:
@@ -76,8 +76,8 @@ export const AddTrainingDataForm = ({
 				</FormHelperText>
 			</FormControl>
 			<Flex mt="8" justifyContent="end">
-				<Button onClick={handleSubmit} colorScheme='blue' isLoading={isSubmitting}>
-					Save
+				<Button onClick={handle提交} colorScheme='blue' isLoading={is提交ting}>
+					保存
 				</Button>
 			</Flex>
 		</Box>

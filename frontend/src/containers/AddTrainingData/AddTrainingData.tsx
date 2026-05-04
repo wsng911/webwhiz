@@ -11,7 +11,7 @@ import {
 	Textarea,
 	Modal,
 	ModalBody,
-	ModalCloseButton,
+	Modal关闭Button,
 	ModalContent,
 	ModalHeader,
 	ModalOverlay,
@@ -21,17 +21,17 @@ import {
 } from "@chakra-ui/react";
 import { FiPlus } from 'react-icons/fi';
 import { addTrainingData } from "../../services/knowledgebaseService";
-import MDEditor from '@uiw/react-md-editor';
+import MD编辑or from '@uiw/react-md-editor';
 
 
-export const AddTrainingData = ({
+export const 添加TrainingData = ({
 	initialAnswer,
 	initialQuestion,
-	onSubmit,
+	on提交,
 	knowledgeBaseId
 }) => {
 
-	const { isOpen, onOpen, onClose } = useDisclosure()
+	const { isOpen, onOpen, on关闭 } = useDisclosure()
 	const toast = useToast();
 
 	const initialRef = React.useRef(null)
@@ -40,7 +40,7 @@ export const AddTrainingData = ({
 	const [answer, setAnswer] = React.useState<string>('');
 	const [question, setQuestion] = React.useState<string>('');
 
-	const [isSubmitting, setIsSubmitting] = React.useState<boolean>(false);
+	const [is提交ting, setIs提交ting] = React.useState<boolean>(false);
 
 
 	const handleAnswerChange = React.useCallback((value) => {
@@ -49,9 +49,9 @@ export const AddTrainingData = ({
 	const handleQuestionChange = React.useCallback((e) => {
 		setQuestion(e.target.value)
 	}, [])
-	const handleSubmit = React.useCallback(async (e) => {
+	const handle提交 = React.useCallback(async (e) => {
 		try {
-			setIsSubmitting(true)
+			setIs提交ting(true)
 			const data = ({
 				q: question,
 				a: answer
@@ -59,8 +59,8 @@ export const AddTrainingData = ({
 			const response = await addTrainingData(knowledgeBaseId, data)
 			setAnswer('');
 			setQuestion('');
-			onSubmit(response.data);
-			onClose()
+			on提交(response.data);
+			on关闭()
 		} catch (error) {
 			const errorData = error?.response?.data?.message
 			toast({
@@ -69,26 +69,26 @@ export const AddTrainingData = ({
 				isClosable: true,
 			});
 		} finally {
-			setIsSubmitting(false)
+			setIs提交ting(false)
 		}
-	}, [question, answer, knowledgeBaseId, onSubmit, onClose, toast])
+	}, [question, answer, knowledgeBaseId, on提交, on关闭, toast])
 
 	return (
 		<Box>
 			<Box>
-				<Button leftIcon={<FiPlus />} onClick={onOpen} colorScheme='blue'>Add data</Button>
+				<Button leftIcon={<FiPlus />} onClick={onOpen} colorScheme='blue'>添加 data</Button>
 			</Box>
 			<Modal
 				initialFocusRef={initialRef}
 				finalFocusRef={finalRef}
 				isOpen={isOpen}
-				onClose={onClose}
+				on关闭={on关闭}
 				size="5xl"
 			>
 				<ModalOverlay />
 				<ModalContent>
-					<ModalHeader>Add new training data</ModalHeader>
-					<ModalCloseButton />
+					<ModalHeader>添加 new training data</ModalHeader>
+					<Modal关闭Button />
 					<ModalBody pb={6}>
 						<FormControl>
 							<FormLabel fontSize="sm">Title</FormLabel>
@@ -99,7 +99,7 @@ export const AddTrainingData = ({
 						<FormControl mt={6}>
 							<FormLabel fontSize="sm">Data</FormLabel>
 							<Box data-color-mode="light">
-								<MDEditor height={300} value={answer} preview="edit" onChange={handleAnswerChange} />
+								<MD编辑or height={300} value={answer} preview="edit" onChange={handleAnswerChange} />
 							</Box>
 							<FormHelperText fontSize="smaller" color="gray.400">
 								One of the best option to add training data is using the question and answer format. For example:
@@ -115,9 +115,9 @@ export const AddTrainingData = ({
 							</FormHelperText>
 						</FormControl>
 						<Flex mt="8" justifyContent="end">
-							<Button onClick={onClose} mr={3}>Cancel</Button>
-							<Button onClick={handleSubmit} colorScheme='blue' isLoading={isSubmitting}>
-								Save
+							<Button onClick={on关闭} mr={3}>取消</Button>
+							<Button onClick={handle提交} colorScheme='blue' isLoading={is提交ting}>
+								保存
 							</Button>
 						</Flex>
 					</ModalBody>

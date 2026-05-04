@@ -32,7 +32,7 @@ import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
 import { mergeStyles } from "react-select";
 import { format } from "date-fns";
 
-import { RiDeleteBin5Line } from "react-icons/ri"
+import { Ri删除Bin5Line } from "react-icons/ri"
 
 import styles from "./ChatBotsCustomize.module.scss";
 
@@ -46,20 +46,20 @@ import LauncherIcon3 from "../../components/Icons/ChatBotLauncherIcons/LauncherI
 import LauncherIcon4 from "../../components/Icons/ChatBotLauncherIcons/LauncherIcon4";
 import LauncherIcon5 from "../../components/Icons/ChatBotLauncherIcons/LauncherIcon5";
 import { LauncherIconsSVGs } from "../../utils/LauncherIconSVGs";
-export function validateEmailAddress(email: string) {
+export function validate邮箱添加ress(email: string) {
 	return email && !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email);
 }
 
 
 interface ChatBotsCustomizeProps {
 	onNextClick: (formValues: ChatBotCustomizeData) => void;
-	onBackClick: () => void;
+	on返回Click: () => void;
 	defaultCustomizationValues?: ChatBotCustomizeData;
 	primaryButtonLabel?: string;
-	isSubmitting?: boolean;
+	is提交ting?: boolean;
 	showheader?: boolean;
 	showTimeMessage?: boolean;
-	subscriptionName?: string;
+	subscription名称?: string;
 }
 
 
@@ -73,11 +73,11 @@ const AvailableIcons = [
 
 export const ChatBotsCustomize = ({
 	onNextClick,
-	onBackClick,
+	on返回Click,
 	defaultCustomizationValues,
 	primaryButtonLabel = "Update widget style",
-	isSubmitting = false,
-	subscriptionName = "FREE",
+	is提交ting = false,
+	subscription名称 = "FREE",
 }: ChatBotsCustomizeProps) => {
 
 	const [message, setMessage] = React.useState("");
@@ -103,7 +103,7 @@ export const ChatBotsCustomize = ({
 			</VStack>
 			<Formik
 				initialValues={defaultCustomizationValues || chatWidgetDefaultValues}
-				onSubmit={async () => { }}
+				on提交={async () => { }}
 			>
 				{({
 					values,
@@ -161,7 +161,7 @@ export const ChatBotsCustomize = ({
 																	}
 																>
 																	<FormLabel fontSize="sm" htmlFor="description" color="gray.700" fontWeight="400" >
-																		Description
+																		描述
 																	</FormLabel>
 																	<Textarea
 																		{...field}
@@ -195,24 +195,24 @@ export const ChatBotsCustomize = ({
 																</FormControl>
 															)}
 														</Field>
-														<Box className={styles.nestedFormCont} mt="8">
-															<Text className={styles.nestedFormHeading} fontSize="md" mb="4" pb="2" fontWeight="500" borderBottom={"1px solid"} borderBottomColor="gray.200">Welcome Messages</Text>
+														<Box class名称={styles.nestedFormCont} mt="8">
+															<Text class名称={styles.nestedFormHeading} fontSize="md" mb="4" pb="2" fontWeight="500" borderBottom={"1px solid"} borderBottomColor="gray.200">Welcome Messages</Text>
 
 															<FieldArray name="welcomeMessages">
 																{({ insert, remove, push }) => (
-																	<Box className={styles.nestedForm}>
+																	<Box class名称={styles.nestedForm}>
 																		{values.welcomeMessages.length > 0 &&
 																			values.welcomeMessages.map((friend, index) => (
 																				<Box key={index} mb="4" pos="relative">
 																					<IconButton
-																						className={styles.questionDeleteBtn}
+																						class名称={styles.question删除Btn}
 																						variant='outline'
 																						colorScheme='gray'
-																						aria-label='Delete Question'
+																						aria-label='删除 Question'
 																						fontSize='14px'
 																						size="xs"
 																						onClick={() => remove(index)}
-																						icon={<RiDeleteBin5Line />}
+																						icon={<Ri删除Bin5Line />}
 																					/>
 																					<Field type="text" name={`welcomeMessages.${index}`}>
 																						{({ field, form }: any) => (
@@ -237,7 +237,7 @@ export const ChatBotsCustomize = ({
 																			mb="8"
 																			onClick={() => push('')}
 																		>
-																			Add welcome message
+																			添加 welcome message
 																		</Button>
 																	</Box>
 																)}
@@ -284,24 +284,24 @@ export const ChatBotsCustomize = ({
 																</FormControl>
 															)}
 														</Field>
-														<Box className={styles.nestedFormCont} mt="8">
-															<Text className={styles.nestedFormHeading} fontSize="md" mb="4" pb="2" fontWeight="500" borderBottom={"1px solid"} borderBottomColor="gray.200">Sample Questions</Text>
+														<Box class名称={styles.nestedFormCont} mt="8">
+															<Text class名称={styles.nestedFormHeading} fontSize="md" mb="4" pb="2" fontWeight="500" borderBottom={"1px solid"} borderBottomColor="gray.200">Sample Questions</Text>
 
 															<FieldArray name="questionExamples">
 																{({ insert, remove, push }) => (
-																	<Box className={styles.nestedForm}>
+																	<Box class名称={styles.nestedForm}>
 																		{values.questionExamples.length > 0 &&
 																			values.questionExamples.map((friend, index) => (
 																				<Box key={index} mb="4" pos="relative">
 																					<IconButton
-																						className={styles.questionDeleteBtn}
+																						class名称={styles.question删除Btn}
 																						variant='outline'
 																						colorScheme='gray'
-																						aria-label='Delete Question'
+																						aria-label='删除 Question'
 																						fontSize='14px'
 																						size="xs"
 																						onClick={() => remove(index)}
-																						icon={<RiDeleteBin5Line />}
+																						icon={<Ri删除Bin5Line />}
 																					/>
 																					<Field type="text" name={`questionExamples.${index}.question`}>
 																						{({ field, form }: any) => (
@@ -340,7 +340,7 @@ export const ChatBotsCustomize = ({
 																			mb="8"
 																			onClick={() => push({ question: '', label: '' })}
 																		>
-																			Add Sample Question
+																			添加 Sample Question
 																		</Button>
 																	</Box>
 																)}
@@ -358,7 +358,7 @@ export const ChatBotsCustomize = ({
 																	}
 																>
 																	<FormLabel fontWeight="400" fontSize="sm" color="gray.700" htmlFor="backgroundColor">
-																		Background color
+																		返回ground color
 																	</FormLabel>
 																	<Input
 																		{...field}
@@ -492,9 +492,9 @@ export const ChatBotsCustomize = ({
 																	<Textarea
 																		{...field}
 																		rows={4}
-																		placeholder="You are a very enthusiastic chatbot who loves to help people! Your name is {{chatbotName}} and you are designed to respond only based on the given context, outputted in Markdown format."
+																		placeholder="You are a very enthusiastic chatbot who loves to help people! Your name is {{chatbot名称}} and you are designed to respond only based on the given context, outputted in Markdown format."
 																	/>
-																	<FormHelperText fontSize="sm">This base prompt serves as a foundational instruction set for your chatbot. Feel free to tailor it to suit your specific needs. For instance, if you'd like your chatbot to respond solely in French, include the directive "Reply only in the French language".</FormHelperText>
+																	<FormHelperText fontSize="sm">This base prompt serves as a foundational instruction set for your chatbot. Feel free to tailor it to suit your specific needs. For instance, if you'd like your chatbot to respond solely in French, include the directive "回复 only in the French language".</FormHelperText>
 																	<FormHelperText fontSize="sm">It's a good practice to provide some elementary information about your website in the base prompt to give your chatbot context.</FormHelperText>
 																	<FormErrorMessage>
 																		{form.errors.prompt}
@@ -549,17 +549,17 @@ export const ChatBotsCustomize = ({
 																</FormControl>
 															)}
 														</Field>
-														<Field type="text" name="collectEmail">
+														<Field type="text" name="collect邮箱">
 															{({ field, form }: any) => (
 																<FormControl mb="6">
 																	<Flex justifyContent="space-between" w="100%" alignItems="center">
 
-																		<FormLabel fontWeight="400" fontSize="sm" color="gray.700" htmlFor="collectEmail">
-																			Collect Email
+																		<FormLabel fontWeight="400" fontSize="sm" color="gray.700" htmlFor="collect邮箱">
+																			Collect 邮箱
 																		</FormLabel>
 																		<Switch
 																			{...field}
-																			defaultChecked={(defaultCustomizationValues || chatWidgetDefaultValues).collectEmail}
+																			defaultChecked={(defaultCustomizationValues || chatWidgetDefaultValues).collect邮箱}
 																			onChange={(event) => { handleSwitchChange(event, form) }}
 																			colorScheme="teal"
 																			size="md"
@@ -570,24 +570,24 @@ export const ChatBotsCustomize = ({
 															)}
 														</Field>
 
-														{values.collectEmail && (
-															<Field type="text" name="collectEmailText">
+														{values.collect邮箱 && (
+															<Field type="text" name="collect邮箱Text">
 																{({ field, form }: any) => (
 																	<FormControl
 																		mb="6"
 																		isInvalid={
-																			form.errors.collectEmailText && form.touched.collectEmailText
+																			form.errors.collect邮箱Text && form.touched.collect邮箱Text
 																		}
 																	>
-																		<FormLabel fontSize="sm" htmlFor="collectEmailText" color="gray.700" fontWeight="400" >
+																		<FormLabel fontSize="sm" htmlFor="collect邮箱Text" color="gray.700" fontWeight="400" >
 																			Collect email Text
 																		</FormLabel>
 																		<Input
 																			{...field}
-																			placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).collectEmailText}
+																			placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).collect邮箱Text}
 																		/>
 																		<FormErrorMessage>
-																			{form.errors.collectEmailText}
+																			{form.errors.collect邮箱Text}
 																		</FormErrorMessage>
 																	</FormControl>
 																)}
@@ -653,7 +653,7 @@ export const ChatBotsCustomize = ({
 																			Pro
 																		</Badge>
 																	</Flex>
-																	<Select {...field} isDisabled={subscriptionName === "FREE"} cursor="pointer">
+																	<Select {...field} isDisabled={subscription名称 === "FREE"} cursor="pointer">
 																		<option value="gpt-3.5-turbo">GPT-3.5-Turbo</option>
 																		<option value="gpt-4-0613">GPT-4</option>
 																		<option value="gpt-4-turbo-preview">GPT-4-Turbo</option>
@@ -687,25 +687,25 @@ export const ChatBotsCustomize = ({
 															)}
 														</Field>
 
-														<Field type="text" name="adminEmail">
+														<Field type="text" name="admin邮箱">
 															{({ field, form }: any) => (
 																<FormControl
 																	mb="6"
 																	isInvalid={
-																		form.errors.adminEmail && form.touched.adminEmail
+																		form.errors.admin邮箱 && form.touched.admin邮箱
 																	}
 																>
-																	<FormLabel fontSize="sm" htmlFor="adminEmail" color="gray.700" fontWeight="400" >
+																	<FormLabel fontSize="sm" htmlFor="admin邮箱" color="gray.700" fontWeight="400" >
 																		Send email to
 																		</FormLabel>
 																	<Input
 																		{...field}
-																		placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).adminEmail}
+																		placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).admin邮箱}
 																		isDisabled={!values.offlineMessage}
 																	/>
 																	<FormHelperText fontSize="sm">By default, offline messages are forwarded to account owner's email address.</FormHelperText>
 																	<FormErrorMessage>
-																		{form.errors.adminEmail}
+																		{form.errors.admin邮箱}
 																	</FormErrorMessage>
 																</FormControl>
 															)}
@@ -778,25 +778,25 @@ export const ChatBotsCustomize = ({
 															)}
 														</Field>
 
-														<Field type="text" name="offlineMsgDescription">
+														<Field type="text" name="offlineMsg描述">
 															{({ field, form }: any) => (
 																<FormControl
 																	mb="6"
 																	isInvalid={
-																		form.errors.offlineMsgDescription && form.touched.offlineMsgDescription
+																		form.errors.offlineMsg描述 && form.touched.offlineMsg描述
 																	}
 																>
-																	<FormLabel fontSize="sm" htmlFor="offlineMsgDescription" color="gray.700" fontWeight="400" >
-																		Description
+																	<FormLabel fontSize="sm" htmlFor="offlineMsg描述" color="gray.700" fontWeight="400" >
+																		描述
 																	</FormLabel>
 																	<Textarea
 																		{...field}
 																		rows={2}
-																		placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).offlineMsgDescription}
+																		placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).offlineMsg描述}
 																		isDisabled={!values.offlineMessage}
 																	/>
 																	<FormErrorMessage>
-																		{form.errors.offlineMsgDescription}
+																		{form.errors.offlineMsg描述}
 																	</FormErrorMessage>
 																</FormControl>
 															)}
@@ -820,7 +820,7 @@ export const ChatBotsCustomize = ({
 																				}
 																			>
 																				<FormLabel fontSize="sm" htmlFor="nameFieldLabel" color="gray.700" fontWeight="400" >
-																					Name Field Label
+																					名称 Field Label
 																				</FormLabel>
 																				<Input
 																					{...field}
@@ -842,7 +842,7 @@ export const ChatBotsCustomize = ({
 																				}
 																			>
 																				<FormLabel fontSize="sm" htmlFor="nameFieldPlaceholder" color="gray.700" fontWeight="400" >
-																					Name Field Placeholder
+																					名称 Field Placeholder
 																				</FormLabel>
 																				<Input
 																					{...field}
@@ -865,7 +865,7 @@ export const ChatBotsCustomize = ({
 																				}
 																			>
 																				<FormLabel fontSize="sm" htmlFor="emailFieldLabel" color="gray.700" fontWeight="400" >
-																					Email Field Label
+																					邮箱 Field Label
 																				</FormLabel>
 																				<Input
 																					{...field}
@@ -888,7 +888,7 @@ export const ChatBotsCustomize = ({
 																				}
 																			>
 																				<FormLabel fontSize="sm" htmlFor="emailFieldPlaceholder" color="gray.700" fontWeight="400" >
-																					Email Field Placeholder
+																					邮箱 Field Placeholder
 																				</FormLabel>
 																				<Input
 																					{...field}
@@ -980,24 +980,24 @@ export const ChatBotsCustomize = ({
 																		)}
 																	</Field>
 
-																	<Field type="text" name="invalidEmailMsg">
+																	<Field type="text" name="invalid邮箱Msg">
 																		{({ field, form }: any) => (
 																			<FormControl
 																				mb="6"
 																				isInvalid={
-																					form.errors.invalidEmailMsg && form.touched.invalidEmailMsg
+																					form.errors.invalid邮箱Msg && form.touched.invalid邮箱Msg
 																				}
 																			>
-																				<FormLabel fontSize="sm" htmlFor="invalidEmailMsg" color="gray.700" fontWeight="400" >
-																					Invalid Email Message
+																				<FormLabel fontSize="sm" htmlFor="invalid邮箱Msg" color="gray.700" fontWeight="400" >
+																					Invalid 邮箱 Message
 																				</FormLabel>
 																				<Input
 																					{...field}
-																					placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).invalidEmailMsg}
+																					placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).invalid邮箱Msg}
 																					isDisabled={!values.offlineMessage}
 																				/>
 																				<FormErrorMessage>
-																					{form.errors.invalidEmailMsg}
+																					{form.errors.invalid邮箱Msg}
 																				</FormErrorMessage>
 																			</FormControl>
 																		)}
@@ -1007,98 +1007,98 @@ export const ChatBotsCustomize = ({
 															<AccordionItem isDisabled={!values.offlineMessage}>
 																<AccordionButton _focus={{ boxShadow: 'none' }} pl={0}>
 																	<Box as="span" flex='1' textAlign='left' fontWeight="500" fontSize="sm">
-																		Submit Button
+																		提交 Button
 																	</Box>
 																	<AccordionIcon />
 																</AccordionButton>
 																<AccordionPanel>
-																	<Field type="text" name="formSubmitBtnLabel">
+																	<Field type="text" name="form提交BtnLabel">
 																		{({ field, form }: any) => (
 																			<FormControl
 																				mb="6"
 																				isInvalid={
-																					form.errors.formSubmitBtnLabel && form.touched.formSubmitBtnLabel
+																					form.errors.form提交BtnLabel && form.touched.form提交BtnLabel
 																				}
 																			>
-																				<FormLabel fontSize="sm" htmlFor="formSubmitBtnLabel" color="gray.700" fontWeight="400" >
-																					Submit Button Label
+																				<FormLabel fontSize="sm" htmlFor="form提交BtnLabel" color="gray.700" fontWeight="400" >
+																					提交 Button Label
 																				</FormLabel>
 																				<Input
 																					{...field}
-																					placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).formSubmitBtnLabel}
+																					placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).form提交BtnLabel}
 																					isDisabled={!values.offlineMessage}
 																				/>
 																				<FormErrorMessage>
-																					{form.errors.formSubmitBtnLabel}
+																					{form.errors.form提交BtnLabel}
 																				</FormErrorMessage>
 																			</FormControl>
 																		)}
 																	</Field>
 
-																	<Field type="text" name="formSubmitBtnSubmittingText">
+																	<Field type="text" name="form提交Btn提交tingText">
 																		{({ field, form }: any) => (
 																			<FormControl
 																				mb="6"
 																				isInvalid={
-																					form.errors.formSubmitBtnSubmittingText && form.touched.formSubmitBtnSubmittingText
+																					form.errors.form提交Btn提交tingText && form.touched.form提交Btn提交tingText
 																				}
 																			>
-																				<FormLabel fontSize="sm" htmlFor="formSubmitBtnSubmittingText" color="gray.700" fontWeight="400" >
-																					Submitting Text
+																				<FormLabel fontSize="sm" htmlFor="form提交Btn提交tingText" color="gray.700" fontWeight="400" >
+																					提交ting Text
 																				</FormLabel>
 																				<Input
 																					{...field}
-																					placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).formSubmitBtnSubmittingText}
+																					placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).form提交Btn提交tingText}
 																					isDisabled={!values.offlineMessage}
 																				/>
 																				<FormErrorMessage>
-																					{form.errors.formSubmitBtnSubmittingText}
+																					{form.errors.form提交Btn提交tingText}
 																				</FormErrorMessage>
 																			</FormControl>
 																		)}
 																	</Field>
 
-																	<Field type="text" name="formSubmitSuccessMsg">
+																	<Field type="text" name="form提交SuccessMsg">
 																		{({ field, form }: any) => (
 																			<FormControl
 																				mb="6"
 																				isInvalid={
-																					form.errors.formSubmitSuccessMsg && form.touched.formSubmitSuccessMsg
+																					form.errors.form提交SuccessMsg && form.touched.form提交SuccessMsg
 																				}
 																			>
-																				<FormLabel fontSize="sm" htmlFor="formSubmitSuccessMsg" color="gray.700" fontWeight="400" >
-																					Form Submit Success Message
+																				<FormLabel fontSize="sm" htmlFor="form提交SuccessMsg" color="gray.700" fontWeight="400" >
+																					Form 提交 Success Message
 																				</FormLabel>
 																				<Input
 																					{...field}
-																					placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).formSubmitSuccessMsg}
+																					placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).form提交SuccessMsg}
 																					isDisabled={!values.offlineMessage}
 																				/>
 																				<FormErrorMessage>
-																					{form.errors.formSubmitSuccessMsg}
+																					{form.errors.form提交SuccessMsg}
 																				</FormErrorMessage>
 																			</FormControl>
 																		)}
 																	</Field>
 
-																	<Field type="text" name="formSubmitErrorMsg">
+																	<Field type="text" name="form提交ErrorMsg">
 																		{({ field, form }: any) => (
 																			<FormControl
 																				mb="6"
 																				isInvalid={
-																					form.errors.formSubmitErrorMsg && form.touched.formSubmitErrorMsg
+																					form.errors.form提交ErrorMsg && form.touched.form提交ErrorMsg
 																				}
 																			>
-																				<FormLabel fontSize="sm" htmlFor="formSubmitErrorMsg" color="gray.700" fontWeight="400" >
-																					Form Submit Error Message
+																				<FormLabel fontSize="sm" htmlFor="form提交ErrorMsg" color="gray.700" fontWeight="400" >
+																					Form 提交 Error Message
 																				</FormLabel>
 																				<Input
 																					{...field}
-																					placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).formSubmitErrorMsg}
+																					placeholder={(defaultCustomizationValues || chatWidgetDefaultValues).form提交ErrorMsg}
 																					isDisabled={!values.offlineMessage}
 																				/>
 																				<FormErrorMessage>
-																					{form.errors.formSubmitErrorMsg}
+																					{form.errors.form提交ErrorMsg}
 																				</FormErrorMessage>
 																			</FormControl>
 																		)}
@@ -1187,14 +1187,14 @@ export const ChatBotsCustomize = ({
 									</Form>
 								</Box>
 								<Flex w="50%" height="100%" pos="absolute" right="0" top="0" bottom="74px" justifyContent="center" overflow="auto">
-									<div className="chat-wrap widget-open" id="chat-wrap" style={{ marginTop: '0', minHeight: "600px" }}>
+									<div class名称="chat-wrap widget-open" id="chat-wrap" style={{ marginTop: '0', minHeight: "600px" }}>
 
 
-										<div className="chat-widget" style={{ borderRadius: values.borderRadius, width: "400px", height: "570px" }}>
-											<div className="chat-header" style={{ backgroundColor: values.backgroundColor, color: values.fontColor }}>
+										<div class名称="chat-widget" style={{ borderRadius: values.borderRadius, width: "400px", height: "570px" }}>
+											<div class名称="chat-header" style={{ backgroundColor: values.backgroundColor, color: values.fontColor }}>
 												
-													<div className="chat-header-top" style={{ display: "flex", alignItems: "center", marginBottom: "12px" }}>
-														<div className="chat-tabs" id="chat-tabs"
+													<div class名称="chat-header-top" style={{ display: "flex", alignItems: "center", marginBottom: "12px" }}>
+														<div class名称="chat-tabs" id="chat-tabs"
 															style={{
 																marginTop: '-17px',
 																display: values.offlineMessage ? 'flex' : 'none',
@@ -1213,7 +1213,7 @@ export const ChatBotsCustomize = ({
 																	position: 'relative',
 																	zIndex: 2,
 																}}>
-																	{selectedTab === 0 && <div className={styles.activeTab} style={{ backgroundColor: values.backgroundColor, left: "4px" }}></div>}
+																	{selectedTab === 0 && <div class名称={styles.activeTab} style={{ backgroundColor: values.backgroundColor, left: "4px" }}></div>}
 																{values.assistantTabHeader}
 															</button>
 															<button id="tab-offline-msg"
@@ -1228,15 +1228,15 @@ export const ChatBotsCustomize = ({
 																	zIndex: 2,
 																}}
 															>
-																{selectedTab === 1 && <div className={styles.activeTab} style={{ backgroundColor: values.backgroundColor, right: "4px" }}></div>}
+																{selectedTab === 1 && <div class名称={styles.activeTab} style={{ backgroundColor: values.backgroundColor, right: "4px" }}></div>}
 																{values.offlineMsgTabHeader}
 															</button>
 														</div>
 
 
-														<div className="chat-close">
-															<button className="chat-close-btn" id="chat-close-btn">
-																<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-x">
+														<div class名称="chat-close">
+															<button class名称="chat-close-btn" id="chat-close-btn">
+																<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class名称="feather feather-x">
 																	<line x1="18" y1="6" x2="6" y2="18"></line>
 																	<line x1="6" y1="6" x2="18" y2="18"></line>
 																</svg>
@@ -1246,7 +1246,7 @@ export const ChatBotsCustomize = ({
 
 													{
 														selectedTab === 0 && (
-															<div className="ai-assistant-header">
+															<div class名称="ai-assistant-header">
 																<h2>
 																	{values.heading}
 																</h2>
@@ -1256,49 +1256,49 @@ export const ChatBotsCustomize = ({
 													}
 													{
 														selectedTab === 1 && (
-															<div className="offline-message-header">
+															<div class名称="offline-message-header">
 																<h2>
 																	{values.offlineMsgHeading}
 																</h2>
-																<p>{values.offlineMsgDescription}</p>
+																<p>{values.offlineMsg描述}</p>
 															</div>
 														)
 													}
 											</div>
-											<div id="chat-container" className="chat-container" style={{ minHeight: "140px"}}>
+											<div id="chat-container" class名称="chat-container" style={{ minHeight: "140px"}}>
 												{selectedTab === 0 && (
 													<div style={{display: 'flex',
 													flexDirection: 'column',
 													height: '100%'}}>
-														<div id="chat-messages" className="chat-messages">
+														<div id="chat-messages" class名称="chat-messages">
 															{
 																values.welcomeMessages.map((item: any, index: number) => (
 
-																	<div className="chat-message chatbot">
-																		<div className="chat-message-text">{item}</div>
+																	<div class名称="chat-message chatbot">
+																		<div class名称="chat-message-text">{item}</div>
 																	</div>
 
 																))
 															}
-															<div className="chat-message user" >
-																<div className="chat-message-text" style={{ backgroundColor: values.backgroundColor, color: values.fontColor }}>What is webwhiz?</div>
+															<div class名称="chat-message user" >
+																<div class名称="chat-message-text" style={{ backgroundColor: values.backgroundColor, color: values.fontColor }}>What is webwhiz?</div>
 															</div>
 														</div>
-														<div className={styles.chatSampleMessages} id="chat-sample-messages">
+														<div class名称={styles.chatSampleMessages} id="chat-sample-messages">
 															{values.questionExamples.map((item: any, index: number) => (
 
 																<button onClick={() => {
 																	setMessage(item.question)
-																}} className={styles.chatSampleMessage} data-message={item.question} key={index}>{item.label}</button>
+																}} class名称={styles.chatSampleMessage} data-message={item.question} key={index}>{item.label}</button>
 
 
 															))
 															}
 														</div>
 														<Box id="chat-form">
-															<div className="chat-input-wrap">
-																<textarea value={message} onChange={handleTextAreaChange} rows={1} className="chat-input textarea js-auto-size" id="chat-input" placeholder={values.chatInputPlaceholderText} ></textarea>
-																<button className="chat-submit-btn"><svg width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+															<div class名称="chat-input-wrap">
+																<textarea value={message} onChange={handleTextAreaChange} rows={1} class名称="chat-input textarea js-auto-size" id="chat-input" placeholder={values.chatInputPlaceholderText} ></textarea>
+																<button class名称="chat-submit-btn"><svg width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
 																	<path fillRule="evenodd" clipRule="evenodd" d="M4.394 14.7L13.75 9.3c1-.577 1-2.02 0-2.598L4.394 1.299a1.5 1.5 0 00-2.25 1.3v3.438l4.059 1.088c.494.132.494.833 0 .966l-4.06 1.087v4.224a1.5 1.5 0 002.25 1.299z" style={{ fill: values.backgroundColor }}></path>
 																</svg></button>
 															</div>
@@ -1307,25 +1307,25 @@ export const ChatBotsCustomize = ({
 												)}
 
 												{selectedTab === 1 && (
-													<div className="offline-message" style={{ padding: "20px 20px 10px 20px", position: "relative", height: "100%", overflow: "auto" }}>
-														<div className={styles.formGroup}>
-															<label className={styles.formLabel}>{values.nameFieldLabel} <span className={styles.formRequired}>*</span></label>
-															<input type="text" className={styles.formControl} id="offline-message-name" placeholder={values.nameFieldPlaceholder}></input>
-															{/* <div className={styles.invalidFeedback} id="invalid-feedback-email">{values.requiredFieldMsg}</div> */}
+													<div class名称="offline-message" style={{ padding: "20px 20px 10px 20px", position: "relative", height: "100%", overflow: "auto" }}>
+														<div class名称={styles.formGroup}>
+															<label class名称={styles.formLabel}>{values.nameFieldLabel} <span class名称={styles.formRequired}>*</span></label>
+															<input type="text" class名称={styles.formControl} id="offline-message-name" placeholder={values.nameFieldPlaceholder}></input>
+															{/* <div class名称={styles.invalidFeedback} id="invalid-feedback-email">{values.requiredFieldMsg}</div> */}
 														</div>
 
-														<div className={styles.formGroup}>
-															<label className={styles.formLabel}>{values.emailFieldLabel} <span className={styles.formRequired}>*</span></label>
-															<input type="text" className={styles.formControl} id="offline-message-email" placeholder={values.emailFieldPlaceholder}></input>
-																{/* <div className={styles.invalidFeedback} id="invalid-feedback-email-invalid">{values.invalidEmailMsg}</div> */}
+														<div class名称={styles.formGroup}>
+															<label class名称={styles.formLabel}>{values.emailFieldLabel} <span class名称={styles.formRequired}>*</span></label>
+															<input type="text" class名称={styles.formControl} id="offline-message-email" placeholder={values.emailFieldPlaceholder}></input>
+																{/* <div class名称={styles.invalidFeedback} id="invalid-feedback-email-invalid">{values.invalid邮箱Msg}</div> */}
 														</div>
-														<div className={styles.formGroup}>
-															<label className={styles.formLabel}>{values.msgFieldLabel} <span className={styles.formRequired}>*</span></label>
-															<textarea className={styles.formControl} rows={4} id="offline-message-message"
+														<div class名称={styles.formGroup}>
+															<label class名称={styles.formLabel}>{values.msgFieldLabel} <span class名称={styles.formRequired}>*</span></label>
+															<textarea class名称={styles.formControl} rows={4} id="offline-message-message"
 																placeholder={values.msgFieldPlaceholder}></textarea>
 														</div>
-														<button className={styles.formSubmit} id="offline-message-submit"
-															type="button" style={{ backgroundColor: values.backgroundColor, color: values.fontColor }}>{values.formSubmitBtnLabel}</button>
+														<button class名称={styles.form提交} id="offline-message-submit"
+															type="button" style={{ backgroundColor: values.backgroundColor, color: values.fontColor }}>{values.form提交BtnLabel}</button>
 													</div>
 												)}
 											</div>
@@ -1354,14 +1354,14 @@ export const ChatBotsCustomize = ({
 						>
 							<HStack></HStack>
 							<HStack>
-								<Button onClick={onBackClick} variant="outline">
+								<Button onClick={on返回Click} variant="outline">
 									Go back
 								</Button>
 								<Button
 									colorScheme="blue"
 									variant="solid"
-									isLoading={isSubmitting}
-									isDisabled={isSubmitting}
+									isLoading={is提交ting}
+									isDisabled={is提交ting}
 									onClick={() => {
 										onNextClick(values);
 									}}

@@ -4,7 +4,7 @@ interface IconProps extends HTMLAttributes<SVGElement> {
   width?: number;
   height?: number;
 }
-export const UserAddIcon = ({
+export const User添加Icon = ({
   width = 18,
   height = 18,
   ...restProps

@@ -27,8 +27,8 @@ const iconComponents: IconComponent = {
 const ChatBotLauncher = ({ backgroundColor, fontColor, launcherIcon }: ChatBotLauncherProps) => {
 	const IconComponent = launcherIcon ? iconComponents[launcherIcon] : iconComponents['icon1'];
 	return (
-		<div className={styles.chatLauncher}>
-			<button className={styles.chatLauncherBtn} id="chatLauncherBtn" style={{ backgroundColor: backgroundColor, color: fontColor }}>
+		<div class名称={styles.chatLauncher}>
+			<button class名称={styles.chatLauncherBtn} id="chatLauncherBtn" style={{ backgroundColor: backgroundColor, color: fontColor }}>
 				<IconComponent />
 			</button>
 		</div>

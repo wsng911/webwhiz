@@ -124,7 +124,7 @@ export const DemoChatbots = () => {
 		}
 		const chatbotListItems = chatBotList?.map((chatbot) => {
 			return	<Flex>
-				<ChatBot height={'560px'} knowledgeBaseId={chatbot._id} showCloseButton={false} showLauncher={false} customStyle={chatbot.customizationValues} />
+				<ChatBot height={'560px'} knowledgeBaseId={chatbot._id} show关闭Button={false} showLauncher={false} customStyle={chatbot.customizationValues} />
 				</Flex>
 		});
 		return (

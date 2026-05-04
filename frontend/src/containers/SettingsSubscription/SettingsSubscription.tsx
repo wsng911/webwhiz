@@ -6,7 +6,7 @@ import { DiscoutData } from '../../types/subscription.type';
 import { PricingDiscounts, getPricingDiscounts } from '../../services/commonServices';
 
 
-export const SettingsSubscription = () => {
+export const 设置Subscription = () => {
     const [user, setUser] = React.useState<User>(CurrentUser.get());
     const [discountData, setDiscountData] = React.useState<DiscoutData>();
 
@@ -43,7 +43,7 @@ export const SettingsSubscription = () => {
                 activeSubscriptionId={user.activeSubscription}
                 currentSubscription={user.subscriptionData}
                 discountData={discountData}
-                userEmail={user.email}
+                user邮箱={user.email}
             />
         </Box>
     );

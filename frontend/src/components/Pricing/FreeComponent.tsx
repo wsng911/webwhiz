@@ -19,11 +19,11 @@ import { PricingCard } from './PricingCard'
 type FreeComponentProps = {
     currentSubscription: User["subscriptionData"];
     discountData?: DiscoutData
-    userEmail: string;
+    user邮箱: string;
     activeSubscriptionId: activeSubscriptionId;
 }
 
-export const FreeComponent = ({ currentSubscription, discountData, userEmail,  activeSubscriptionId}: FreeComponentProps) => {
+export const FreeComponent = ({ currentSubscription, discountData, user邮箱,  activeSubscriptionId}: FreeComponentProps) => {
     const [subscriptionTier, setSubscriptionTier] = React.useState<SubscriptionTier>('MONTHLY');
 
     const isCurrentPlan = React.useCallback((type: SubscriptionType) => {
@@ -55,7 +55,7 @@ export const FreeComponent = ({ currentSubscription, discountData, userEmail,  a
                 }}
                 discountData={discountData}
                 isCurrentSubscription={isCurrentPlan('Base')}
-                userEmail={userEmail}
+                user邮箱={user邮箱}
             />
         } else if(type === 'APPSUMO_TIER2') {
             return  <PricingCard
@@ -70,7 +70,7 @@ export const FreeComponent = ({ currentSubscription, discountData, userEmail,  a
                 }}
                 discountData={discountData}
                 isCurrentSubscription={isCurrentPlan('Base')}
-                userEmail={userEmail}
+                user邮箱={user邮箱}
             />
         } else if(type === 'APPSUMO_TIER3') {
             return  <PricingCard
@@ -85,10 +85,10 @@ export const FreeComponent = ({ currentSubscription, discountData, userEmail,  a
                 }}
                 discountData={discountData}
                 isCurrentSubscription={isCurrentPlan('Base')}
-                userEmail={userEmail}
+                user邮箱={user邮箱}
             />
         }
-    }, [discountData, isCurrentPlan, userEmail]);
+    }, [discountData, isCurrentPlan, user邮箱]);
 
     const getPricingBlockLTD = React.useCallback(() => {
         if(currentSubscription?.type === 'LIFETIME') {
@@ -222,7 +222,7 @@ export const FreeComponent = ({ currentSubscription, discountData, userEmail,  a
                             }}
                             discountData={discountData}
                             isCurrentSubscription={isCurrentPlan('Base')}
-                            userEmail={userEmail}
+                            user邮箱={user邮箱}
                         />
                         <PricingCard
                             tier={subscriptionTier}
@@ -235,7 +235,7 @@ export const FreeComponent = ({ currentSubscription, discountData, userEmail,  a
                             }}
                             discountData={discountData}
                             isCurrentSubscription={isCurrentPlan('Standard')}
-                            userEmail={userEmail}
+                            user邮箱={user邮箱}
                         />
                         <PricingCard
                             tier={subscriptionTier}
@@ -248,7 +248,7 @@ export const FreeComponent = ({ currentSubscription, discountData, userEmail,  a
                             }}
                             discountData={discountData}
                             isCurrentSubscription={isCurrentPlan('Premium')}
-                            userEmail={userEmail}
+                            user邮箱={user邮箱}
                             isPopular
                         />
                         <PricingCard
@@ -262,7 +262,7 @@ export const FreeComponent = ({ currentSubscription, discountData, userEmail,  a
                             }}
                             discountData={discountData}
                             isCurrentSubscription={isCurrentPlan('Enterprise')}
-                            userEmail={userEmail}
+                            user邮箱={user邮箱}
                         />
                     </HStack>
                 </Flex>

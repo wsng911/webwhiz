@@ -2,7 +2,7 @@ import { Box, Flex, Icon, IconButton, Text, VStack } from '@chakra-ui/react'
 import { useField } from 'formik'
 import React from 'react'
 import { useDropzone, FileRejection } from 'react-dropzone'
-import { FiTrash, FiUpload } from 'react-icons/fi'
+import { FiTrash, Fi上传 } from 'react-icons/fi'
 
 type CustomDropzoneProps = {
     name: string;
@@ -77,7 +77,7 @@ const CustomDropzone = React.forwardRef(({name, label, helperText}: CustomDropzo
                 }}
                 {...getRootProps()}>
                 <input {...getInputProps()} />
-                <Icon as={FiUpload} w={10} h={10} p={2} mb={2} />
+                <Icon as={Fi上传} w={10} h={10} p={2} mb={2} />
                 {isDragActive ? (
                     <Text fontSize="sm" color="gray.500">Drop the files here ...</Text>
                 ) : (
@@ -99,7 +99,7 @@ const CustomDropzone = React.forwardRef(({name, label, helperText}: CustomDropzo
                             <Flex key={index} align="center" justifyContent="space-between" borderBottom="1px" borderColor="gray.200" p={2}>
                                 <Text fontSize="sm">{file.name}</Text>
                                 <IconButton
-                                    aria-label="Delete file"
+                                    aria-label="删除 file"
                                     ml={2}
                                     size="xs"
                                     icon={<FiTrash />}

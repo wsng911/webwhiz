@@ -4,7 +4,7 @@ import { useHistory, useLocation } from 'react-router-dom'
 import { ChatList } from '../../components/ChatSessions/ChatList'
 import { ChatWindow } from '../../components/ChatSessions/ChatWindow'
 import { NoDataChatSessions } from '../../components/Icons/noData/NoDataChatSessions'
-import { useConfirmation } from '../../providers/providers'
+import { use确认ation } from '../../providers/providers'
 import { deleteChatSession, getChatSessionDetails, getChatSessions, readChatSession, unReadChatSession } from '../../services/knowledgebaseService'
 import socketService from '../../services/SocketService'
 import { ChatSession, ChatSessionDetail, ChatSessionPagination, MessageList } from '../../types/knowledgebase.type'
@@ -17,9 +17,9 @@ export type ChatSessionsProps = {
 export const ChatSessionsNew = ({ chatbotId, userId }: ChatSessionsProps) => {
     const history = useHistory()
     const { search } = useLocation();
-    const { showConfirmation } = useConfirmation()
+    const { show确认ation } = use确认ation()
 
-    const sessionId = new URLSearchParams(search).get("session") || ''
+    const sessionId = new URL搜索Params(search).get("session") || ''
 
     const [chatSessions, setChatSessions] = React.useState<ChatSessionPagination>();
     const [chatData, setChatData] = React.useState<ChatSessionDetail>();
@@ -35,7 +35,7 @@ export const ChatSessionsNew = ({ chatbotId, userId }: ChatSessionsProps) => {
         return updatedChatData;
     }, []);
 
-    const onChatReplyEvent = useCallback((sessionId: string, msg: string) => {
+    const onChat回复Event = useCallback((sessionId: string, msg: string) => {
         const data = { sender: 'admin', sessionId, msg }
         if (chatData) {
             const updatedChatData = addManualMessage(chatData, { ...data, type: 'MANUAL' });
@@ -43,10 +43,10 @@ export const ChatSessionsNew = ({ chatbotId, userId }: ChatSessionsProps) => {
         }
         const socket = socketService.getSocket(chatbotId, userId);
         socket.emit('admin_chat', data);
-        console.log(data, 'onChatReplyEvent:send');
+        console.log(data, 'onChat回复Event:send');
     }, [addManualMessage, chatData, chatbotId, userId]);
 
-    const updateChatSessionReadStatus = useCallback(async (chatId: string, isUnread: boolean, needStateUpdate: boolean = true) => {
+    const updateChatSessionRead状态 = useCallback(async (chatId: string, isUnread: boolean, needStateUpdate: boolean = true) => {
         try {
             // Toggle read/unread based on isUnread flag
             await (isUnread ? unReadChatSession : readChatSession)(chatId);
@@ -72,9 +72,9 @@ export const ChatSessionsNew = ({ chatbotId, userId }: ChatSessionsProps) => {
 
         })
         if (chatSession?._id && chatSession.isUnread) {
-            updateChatSessionReadStatus(chatSession?._id, false)
+            updateChatSessionRead状态(chatSession?._id, false)
         }
-    }, [chatbotId, history, updateChatSessionReadStatus]);
+    }, [chatbotId, history, updateChatSessionRead状态]);
 
 
     const handlePageClick = useCallback(async (selectedPage: number) => {
@@ -126,7 +126,7 @@ export const ChatSessionsNew = ({ chatbotId, userId }: ChatSessionsProps) => {
         fetchChatSessionData();
     }, [fetchChatSessionData]);
 
-    const onDeleteChat = useCallback(async (chatId: string) => {
+    const on删除Chat = useCallback(async (chatId: string) => {
         try {
             await deleteChatSession(chatId);
             if (chatSessions) {
@@ -151,7 +151,7 @@ export const ChatSessionsNew = ({ chatbotId, userId }: ChatSessionsProps) => {
         setChatSessions((prev) => {
             let chatSession = prev?.results.find(item => item._id === data.sessionId)
             if (chatSession) {
-                data?.sessionId !== chatData?._id && !chatSession.isUnread && updateChatSessionReadStatus(chatSession?._id, true, false)
+                data?.sessionId !== chatData?._id && !chatSession.isUnread && updateChatSessionRead状态(chatSession?._id, true, false)
                 chatSession.isUnread = true
                 chatSession.updatedAt = new Date().toString()
                 chatSession.latestMessage = data;
@@ -164,7 +164,7 @@ export const ChatSessionsNew = ({ chatbotId, userId }: ChatSessionsProps) => {
             const updatedChatData = addManualMessage(chatData, { msg: data.msg, type: data?.type || 'MANUAL', sessionId: data.sessionId, sender: 'user', });
             setChatData(updatedChatData);
         }
-    }, [addManualMessage, chatData, updateChatSessionReadStatus]);
+    }, [addManualMessage, chatData, updateChatSessionRead状态]);
 
     const onNewSessionEvent = useCallback(async (data: MessageList) => {
         console.log(data, 'onNewSessionEvent:received');
@@ -185,8 +185,8 @@ export const ChatSessionsNew = ({ chatbotId, userId }: ChatSessionsProps) => {
         });
     }, []);
 
-    const onNewBotReply = useCallback((data: MessageList) => {
-        console.log(data, 'onNewBotReply:received');
+    const onNewBot回复 = useCallback((data: MessageList) => {
+        console.log(data, 'onNewBot回复:received');
         if (chatData?._id === data.sessionId) {
             const updatedChatData = addManualMessage(chatData, { ...data, type: data?.type || 'MANUAL' });
             setChatData(updatedChatData);
@@ -209,11 +209,11 @@ export const ChatSessionsNew = ({ chatbotId, userId }: ChatSessionsProps) => {
         console.log('useEffect: socket', socket)
         socket.on('admin_chat', onChatEvent);
         socket.on('new_session', onNewSessionEvent);
-        socket.on('chat_broadcast', onNewBotReply);
+        socket.on('chat_broadcast', onNewBot回复);
         return () => {
             socketService.disconnectSocket(chatbotId);
         };
-    }, [chatbotId, onChatEvent, onNewBotReply, onNewSessionEvent, userId]);
+    }, [chatbotId, onChatEvent, onNewBot回复, onNewSessionEvent, userId]);
 
 
     if (!isChatSessionsLoading && !chatSessions?.results.length) {
@@ -257,22 +257,22 @@ export const ChatSessionsNew = ({ chatbotId, userId }: ChatSessionsProps) => {
                 selectedChat={selectedChat}
                 onSelectChat={handleSelectChat}
                 onPageChange={handlePageClick}
-                updateChatSessionReadStatus={updateChatSessionReadStatus}
-                onDeleteChat={(chatId) => {
-                    showConfirmation(true, {
-                        title: 'Delete Chat',
+                updateChatSessionRead状态={updateChatSessionRead状态}
+                on删除Chat={(chatId) => {
+                    show确认ation(true, {
+                        title: '删除 Chat',
                         content: 'Are you sure you want to delete this chat?',
-                        confirmButtonText: 'Delete',
-                        onClose: () => showConfirmation(false),
-                        onConfirm: () => {
-                            onDeleteChat(chatId);
-                            showConfirmation(false)
+                        confirmButtonText: '删除',
+                        on关闭: () => show确认ation(false),
+                        on确认: () => {
+                            on删除Chat(chatId);
+                            show确认ation(false)
                         },
                     })
                 }}
 
             />
-            <ChatWindow onChatReply={onChatReplyEvent} chatData={chatData} userData={chatData?.userData} isMessagesLoading={isChatDataLoading} />
+            <ChatWindow onChat回复={onChat回复Event} chatData={chatData} userData={chatData?.userData} isMessagesLoading={isChatDataLoading} />
         </Flex>
     )
 }

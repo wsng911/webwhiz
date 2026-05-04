@@ -44,23 +44,23 @@ export const CustomDomain = ({
 	defaultCustomDomain,
 }: CustomDomainProps) => {
 	const toast = useToast();
-	const handleCustomDomainSave = React.useCallback(async (values) => {
+	const handleCustomDomain保存 = React.useCallback(async (values) => {
 		setCustomDomain(chatBotId, values.customDomain);
 	}, [chatBotId]);
-	const [isNameCopied, setIsNameCopied] = React.useState<boolean>(false);
+	const [is名称Copied, setIs名称Copied] = React.useState<boolean>(false);
 	const [isValueCopied, setIsValueCopied] = React.useState<boolean>(false);
 
-	const [recordName, setRecordName] = React.useState<string>(defaultCustomDomain ? defaultCustomDomain.split('.')[0] : '');
+	const [record名称, setRecord名称] = React.useState<string>(defaultCustomDomain ? defaultCustomDomain.split('.')[0] : '');
 
-	const [domainName, setDomainName] = React.useState<string>(defaultCustomDomain);
+	const [domain名称, setDomain名称] = React.useState<string>(defaultCustomDomain);
 
 	React.useEffect(() => {
-		setRecordName(domainName ? domainName.split('.')[0] : '');
-	}, [domainName]);
+		setRecord名称(domain名称 ? domain名称.split('.')[0] : '');
+	}, [domain名称]);
 
 	const handleRecordNotifier = React.useCallback(async () => {
 		toast({
-			title: `Thanks, we'll issue the SSL certificate for ${recordName} shortly and notify you via email.`,
+			title: `Thanks, we'll issue the SSL certificate for ${record名称} shortly and notify you via email.`,
 			status: "info",
 			isClosable: true,
 		});
@@ -70,24 +70,24 @@ export const CustomDomain = ({
 			"sessionId": res.data,
 			"name": "Custom Domain",
 			"email": "admin@webwhiz.ai",
-			"message": domainName + '---'+ chatBotId,
+			"message": domain名称 + '---'+ chatBotId,
 		})
-	}, [chatBotId, domainName, recordName, toast]);
-	const handleNameCopy = React.useCallback(() => {
+	}, [chatBotId, domain名称, record名称, toast]);
+	const handle名称复制 = React.useCallback(() => {
 		navigator.clipboard.writeText(
-			recordName || ''
+			record名称 || ''
 		);
 		toast({
 			title: `Copied to Clipboard`,
 			status: "info",
 			isClosable: true,
 		});
-		setIsNameCopied(true);
+		setIs名称Copied(true);
 		setTimeout(() => {
-			setIsNameCopied(false);
+			setIs名称Copied(false);
 		}, 1000)
-	}, [recordName, toast]);
-	const handleValueCopy = React.useCallback(() => {
+	}, [record名称, toast]);
+	const handleValue复制 = React.useCallback(() => {
 		navigator.clipboard.writeText(
 			'widget.webwhiz.ai.'
 		);
@@ -108,7 +108,7 @@ export const CustomDomain = ({
 					initialValues={{
 						customDomain: defaultCustomDomain || '',
 					}}
-					onSubmit={async () => { }}
+					on提交={async () => { }}
 				>
 					{({ values, isValid, dirty }) => (
 						<>
@@ -136,7 +136,7 @@ export const CustomDomain = ({
 												{...field}
 												id="customDomain"
 												onChange={(e) => {
-													setDomainName(e.target.value);
+													setDomain名称(e.target.value);
 													field.onChange(e);
 												}}
 												// required
@@ -158,30 +158,30 @@ export const CustomDomain = ({
 									)}
 								</Field>
 								<Button disabled={!isValid} colorScheme='blue' onClick={() => {
-									handleCustomDomainSave(values);
+									handleCustomDomain保存(values);
 								}}>
-									Save
+									保存
 								</Button>
 							</Form>
 						</>
 					)}
 				</Formik>
 			</Flex>
-			<Text fontSize="md" mt="10" mb="4" pb="2" fontWeight="500" borderBottom={"1px solid"} borderBottomColor="gray.200">Create a CNAME record for your domain</Text>
+			<Text fontSize="md" mt="10" mb="4" pb="2" fontWeight="500" borderBottom={"1px solid"} borderBottomColor="gray.200">创建 a CNAME record for your domain</Text>
 			<HStack>
 				<FormControl
 				>
-					<FormLabel fontSize="sm" htmlFor="collectEmailText" color="gray.700" fontWeight="400" >
-						Name
+					<FormLabel fontSize="sm" htmlFor="collect邮箱Text" color="gray.700" fontWeight="400" >
+						名称
 					</FormLabel>
 					<InputGroup size='md'>
 						<Input
 							readOnly
-							value={recordName}
+							value={record名称}
 						/>
 						<InputRightElement width='4.5rem'>
-							<Button disabled={!recordName} h='1.75rem' size='sm' onClick={handleNameCopy}>
-								{isNameCopied ? 'Copied' : 'Copy'}
+							<Button disabled={!record名称} h='1.75rem' size='sm' onClick={handle名称复制}>
+								{is名称Copied ? 'Copied' : '复制'}
 							</Button>
 						</InputRightElement>
 					</InputGroup>
@@ -189,7 +189,7 @@ export const CustomDomain = ({
 				<FormControl
 
 				>
-					<FormLabel fontSize="sm" htmlFor="collectEmailText" color="gray.700" fontWeight="400" >
+					<FormLabel fontSize="sm" htmlFor="collect邮箱Text" color="gray.700" fontWeight="400" >
 						Value
 					</FormLabel>
 					<InputGroup size='md'>
@@ -197,8 +197,8 @@ export const CustomDomain = ({
 							readOnly value={'widget.webwhiz.ai.'}
 						/>
 						<InputRightElement width='4.5rem'>
-							<Button h='1.75rem' size='sm' onClick={handleValueCopy}>
-								{isValueCopied ? 'Copied' : 'Copy'}
+							<Button h='1.75rem' size='sm' onClick={handleValue复制}>
+								{isValueCopied ? 'Copied' : '复制'}
 							</Button>
 						</InputRightElement>
 					</InputGroup>
@@ -207,11 +207,11 @@ export const CustomDomain = ({
 			<Box>
 				<OrderedList fontSize="sm" mt="4" pl="1" mb="2">
 					<ListItem>Navigate to the dashboard of your DNS hosting service. </ListItem>
-					<ListItem>In the 'Name' or 'Host' field, input your chosen subdomain. Copy from the 'Name' field above.</ListItem>
+					<ListItem>In the '名称' or 'Host' field, input your chosen subdomain. 复制 from the '名称' field above.</ListItem>
 					<ListItem>In the 'Value' or 'Target', use widget.webwhiz.ai. Make sure it's typed correctly for the right domain link.</ListItem>
 					<ListItem>After adding the record, click on the button link below. We'll then issue the SSL certificate for your domain..</ListItem>
 				</OrderedList>
-				<Button colorScheme='blue' disabled={!recordName} onClick={() => {
+				<Button colorScheme='blue' disabled={!record名称} onClick={() => {
 					handleRecordNotifier();
 				}}>
 					I've added the record

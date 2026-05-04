@@ -1,54 +1,54 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { useContext } from 'react';
-import ConfirmationModal, { ConfirmationModalProps } from '../components/ConfirmationModal/ConfirmationModal';
+import 确认ationModal, { 确认ationModalProps } from '../components/确认ationModal/确认ationModal';
 
 
 type Props = {
   children: React.ReactNode;
 };
 
-export type ConfirmationAttributes = Omit<ConfirmationModalProps, 'isOpen'>
+export type 确认ationAttributes = Omit<确认ationModalProps, 'isOpen'>
 
 const confirmationDefaultValue = {
-  showConfirmation: (
+  show确认ation: (
     open: boolean,
-    confirmationModalAttrs?: ConfirmationAttributes
+    confirmationModalAttrs?: 确认ationAttributes
   ) => null
 };
 
-export const ConfirmationContext = React.createContext(
+export const 确认ationContext = React.createContext(
   confirmationDefaultValue
 );
 
-const ConfirmationModalProvider = ({ children }: Props) => {
-  const [confirmationState, setConfirmationState] = useState(
-    {} as ConfirmationAttributes
+const 确认ationModalProvider = ({ children }: Props) => {
+  const [confirmationState, set确认ationState] = useState(
+    {} as 确认ationAttributes
   );
   const [open, setOpen] = useState<boolean>(false);
-  const showConfirmation = useCallback(
-    (open: boolean, confirmationModalAttrs?: ConfirmationAttributes) => {
+  const show确认ation = useCallback(
+    (open: boolean, confirmationModalAttrs?: 确认ationAttributes) => {
       if (confirmationModalAttrs) {
-        setConfirmationState({ ...confirmationModalAttrs });
+        set确认ationState({ ...confirmationModalAttrs });
       }
       setOpen(open);
     },
     []
   );
 
-  const value = useMemo(() => ({ showConfirmation }), [showConfirmation]);
+  const value = useMemo(() => ({ show确认ation }), [show确认ation]);
   return (
-    <ConfirmationContext.Provider value={value as any}>
+    <确认ationContext.Provider value={value as any}>
       {children}
       {open ? (
-        <ConfirmationModal
+        <确认ationModal
           {...confirmationState}
           isOpen={open}
-          onClose={() => setOpen(false)}
+          on关闭={() => setOpen(false)}
         />
       ) : null}
-    </ConfirmationContext.Provider>
+    </确认ationContext.Provider>
   );
 };
-export const ConfirmationProvider = React.memo(ConfirmationModalProvider);
+export const 确认ationProvider = React.memo(确认ationModalProvider);
 
-export const useConfirmation = () => useContext(ConfirmationContext);
+export const use确认ation = () => useContext(确认ationContext);

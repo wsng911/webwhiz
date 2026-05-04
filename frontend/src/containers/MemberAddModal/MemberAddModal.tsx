@@ -5,7 +5,7 @@ import {
   Input,
   Modal,
   ModalBody,
-  ModalCloseButton,
+  Modal关闭Button,
   ModalContent,
   ModalFooter,
   ModalHeader,
@@ -19,21 +19,21 @@ import React from 'react';
 import { inviteUser, InviteUserParams } from '../../services/userServices';
 import { object, string } from 'yup';
 
-interface MemberAddModalProps {
+interface Member添加ModalProps {
   isOpen: boolean;
-  onClose: () => void;
+  on关闭: () => void;
   chatBotId: string;
-  onAddParticipant: (data: InviteUserParams) => void;
+  on添加Participant: (data: InviteUserParams) => void;
   user?: InviteUserParams;
 }
 
-export const MemberAddModal = ({
+export const Member添加Modal = ({
   isOpen,
-  onClose,
+  on关闭,
   chatBotId,
-  onAddParticipant,
+  on添加Participant,
   user,
-}: MemberAddModalProps) => {
+}: Member添加ModalProps) => {
   let validationSchema = object().shape({
     email: string().email().required(),
   });
@@ -47,7 +47,7 @@ export const MemberAddModal = ({
     enableReinitialize: true,
     validationSchema,
     validateOnMount: true,
-    onSubmit: async (values) => {
+    on提交: async (values) => {
       try {
         await inviteUser(chatBotId, values);
         toast({
@@ -55,8 +55,8 @@ export const MemberAddModal = ({
           status: 'success',
           isClosable: true,
         });
-        onAddParticipant(values);
-        onClose();
+        on添加Participant(values);
+        on关闭();
       } catch (error) {
         toast({
           title: `Oops! Something went wrong`,
@@ -67,21 +67,21 @@ export const MemberAddModal = ({
     },
   });
   return (
-    <Modal isOpen={isOpen} onClose={onClose} isCentered size="lg">
+    <Modal isOpen={isOpen} on关闭={on关闭} isCentered size="lg">
       <ModalOverlay />
-      <ModalContent as={'form'} onSubmit={(e: any) => formik.handleSubmit(e)}>
+      <ModalContent as={'form'} on提交={(e: any) => formik.handle提交(e)}>
         <ModalHeader>
-          <Text>{formik.values.id ? 'Edit Member' : 'Invite Members'}</Text>
+          <Text>{formik.values.id ? '编辑 Member' : 'Invite Members'}</Text>
           <Text fontSize="15px" color="gray.600" fontWeight="500" mt="2">
             Assign roles & define access privileges for new team members to
             manage chatbot settings and functions.
           </Text>
         </ModalHeader>
-        <ModalCloseButton />
+        <Modal关闭Button />
         <ModalBody>
           <FormControl mb={'4'} isRequired>
             <FormLabel fontSize="sm" color="gray.500">
-              Email
+              邮箱
             </FormLabel>
             <Input
               disabled={!!formik.values.id}
@@ -102,7 +102,7 @@ export const MemberAddModal = ({
               onChange={(e) => formik.setFieldValue('role', e.target.value)}
             >
               <option value="admin">Admin</option>
-              <option value="editor">Editor</option>
+              <option value="editor">编辑or</option>
               <option value="reader">Reader</option>
             </Select>
           </FormControl>
@@ -113,13 +113,13 @@ export const MemberAddModal = ({
             colorScheme="ghost"
             variant={'blue'}
             mr={3}
-            onClick={onClose}
+            onClick={on关闭}
           >
-            Close
+            关闭
           </Button>
           <Button
-            disabled={!formik.isValid || formik.isSubmitting}
-            isLoading={formik.isSubmitting}
+            disabled={!formik.isValid || formik.is提交ting}
+            isLoading={formik.is提交ting}
             type={'submit'}
             variant="solid"
             colorScheme="blue"
@@ -132,4 +132,4 @@ export const MemberAddModal = ({
   );
 };
 
-export default MemberAddModal;
+export default Member添加Modal;

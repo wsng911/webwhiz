@@ -49,8 +49,8 @@ interface MediaListItemProps extends BoxProps {
 	ownerId: string
 }
 
-export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarning, showPrimaryActionButton, isPrimaryButtonLoading, onPrimaryActionButtonClick, className, ...restProps }: MediaListItemProps) => {
-	const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarning, showPrimaryActionButton, isPrimaryButtonLoading, onPrimaryActionButtonClick, class名称, ...restProps }: MediaListItemProps) => {
+	const [is删除DialogOpen, setIs删除DialogOpen] = useState(false);
 	const cancelRef = useRef(null);
 	const [user, setUser] = React.useState<User>(CurrentUser.get());
 	const [access, setAccess] = React.useState<PermissionsType>();
@@ -63,7 +63,7 @@ export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarn
 					(access) => access?.id === userData._id,
 				)?.role;
 				setAccess({isAdmin: userRole === 'admin',
-					isEditor: userRole === 'editor',
+					is编辑or: userRole === 'editor',
 					isReader: userRole === 'reader',
 					isOwner: userData._id === ownerId,
 				});
@@ -77,17 +77,17 @@ export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarn
 
 
 
-	const handleDelete = () => {
-		setIsDeleteDialogOpen(true);
+	const handle删除 = () => {
+		setIs删除DialogOpen(true);
 	};
 
-	const handleConfirmDelete = () => {
-		setIsDeleteDialogOpen(false);
+	const handle确认删除 = () => {
+		setIs删除DialogOpen(false);
 		onSelect("delete");
 	};
 
-	const handleCancelDelete = () => {
-		setIsDeleteDialogOpen(false);
+	const handle取消删除 = () => {
+		setIs删除DialogOpen(false);
 	};
 	useEffect(() => {
 		async function fetchData() {
@@ -106,7 +106,7 @@ export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarn
 	const getTooltipText = () => {
 		if(access?.isAdmin) {
 			return 'This is an external chatbot. You have admin access.'
-		} else if(access?.isEditor) {
+		} else if(access?.is编辑or) {
 			return 'This is an external chatbot. You have editor access.'
 		} else if(access?.isReader) {
 			return 'This is an external chatbot. You have reader access.'
@@ -123,7 +123,7 @@ export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarn
 				p='4'
 				bg={showWarning ? 'orange.50' : 'white'}
 				borderRadius='lg'
-				className={className || '' + ' ' + styles.container}
+				class名称={class名称 || '' + ' ' + styles.container}
 				spacing='4'
 				align='start'
 				w={restProps.width || '100%'}
@@ -153,7 +153,7 @@ export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarn
 					</Flex>
 					<Flex alignSelf='start' direction='column'>
 						<Heading cursor="pointer" mb='8px' fontSize='lg' onClick={() => {
-							onSelect(access?.isAdmin || access?.isOwner || access?.isEditor ? 'edit' : 'view')
+							onSelect(access?.isAdmin || access?.isOwner || access?.is编辑or ? 'edit' : 'view')
 						}}>
 							{restProps.name}
 						</Heading>
@@ -165,7 +165,7 @@ export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarn
 							colorScheme={
 								access?.isOwner || access?.isAdmin
 									? 'green'
-									: access?.isEditor
+									: access?.is编辑or
 										? 'yellow'
 										: 'red'
 							}
@@ -177,8 +177,8 @@ export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarn
 						>
 							{access?.isOwner ? 'Owner' : access?.isAdmin
 								? 'Admin'
-								: access?.isEditor
-									? 'Editor'
+								: access?.is编辑or
+									? '编辑or'
 									: 'Reader'}
 						</Badge></Tooltip>: null}
 						{restProps.description && <Text noOfLines={2} fontSize='sm' color='gray.500' dangerouslySetInnerHTML={{ __html: restProps.description }} >
@@ -188,7 +188,7 @@ export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarn
 							showPrimaryActionButton && (<Box mt="4">
 								<Button onClick={onPrimaryActionButtonClick} isLoading={isPrimaryButtonLoading}
 									loadingText='Creating chat bot' colorScheme="blue" size='xs'>
-									Create chatbot
+									创建 chatbot
 								</Button>
 							</Box>)
 						}
@@ -219,15 +219,15 @@ export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarn
 								icon={<FiMoreHorizontal />}
 								color="gray.500"
 								variant='outline'
-								visibility={access?.isAdmin || access?.isOwner || access?.isEditor ? 'visible' : 'hidden'}
-								opacity={access?.isAdmin || access?.isOwner || access?.isEditor ? 1 : 0}
+								visibility={access?.isAdmin || access?.isOwner || access?.is编辑or ? 'visible' : 'hidden'}
+								opacity={access?.isAdmin || access?.isOwner || access?.is编辑or ? 1 : 0}
 							/>
 							<MenuList minW="140px">
 								<MenuItem fontSize="14" textAlign="right" fontWeight="medium" color="gray.600" onClick={() => {
 									console.log('edit')
 									onSelect('edit')
 								}}>
-									Edit
+									编辑
 								</MenuItem>
 								{restProps.showCustomizeMenu ? <MenuItem fontSize="14" textAlign="right" fontWeight="medium" color="gray.600" onClick={() => {
 									onSelect('customize')
@@ -244,8 +244,8 @@ export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarn
 								}}>
 									Rename
 								</MenuItem>
-								<MenuItem fontSize="14" textAlign="right" fontWeight="medium" color="gray.600" onClick={handleDelete}>
-									Delete
+								<MenuItem fontSize="14" textAlign="right" fontWeight="medium" color="gray.600" onClick={handle删除}>
+									删除
 								</MenuItem>
 							</MenuList>
 						</Menu>}
@@ -254,27 +254,27 @@ export const MediaListItem = ({ ownerId, participants, onMenuItemClick, showWarn
 				</HStack>
 			</HStack>
 			<AlertDialog
-				isOpen={isDeleteDialogOpen}
+				isOpen={is删除DialogOpen}
 				leastDestructiveRef={cancelRef}
-				onClose={handleCancelDelete}
+				on关闭={handle取消删除}
 			>
 				<AlertDialogOverlay>
 					<AlertDialogContent>
 						<AlertDialogHeader fontSize="lg" fontWeight="bold">
-							Delete chatbot?
+							删除 chatbot?
 						</AlertDialogHeader>
 						<AlertDialogBody>
 							You can't undo this action afterwards.
 						</AlertDialogBody>
 						<AlertDialogFooter>
-							<Button ref={cancelRef} size='sm' onClick={handleCancelDelete}>
-								Cancel
+							<Button ref={cancelRef} size='sm' onClick={handle取消删除}>
+								取消
 							</Button>
 							<Button
 								size="sm"
 								colorScheme="red"
-								variant="solid" onClick={handleConfirmDelete} ml={3}>
-								Delete
+								variant="solid" onClick={handle确认删除} ml={3}>
+								删除
 							</Button>
 						</AlertDialogFooter>
 					</AlertDialogContent>

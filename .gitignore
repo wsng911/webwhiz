@@ -39,4 +39,4 @@ lerna-debug.log*
 
 .env
 # Crawlee storage directory
-storage/
+storage/.github/

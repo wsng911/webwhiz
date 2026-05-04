@@ -1,7 +1,7 @@
 import React from 'react';
 import { Redirect, Route } from 'react-router-dom';
 
-export const PrivateRoute = ({
+export const 私有Route = ({
 	component: Component,
 	isAuthenticated,
 	showComponent,

@@ -3,7 +3,7 @@ import { formatDistance } from 'date-fns'
 import React from 'react'
 import { ChatSession } from '../../types/knowledgebase.type'
 import { ThreeDotIcon } from '../Icons/ThreeDotIcon'
-import { DeleteIcon } from '../Icons/DeleteIcon'
+import { 删除Icon } from '../Icons/删除Icon'
 import { ReadIcon } from '../Icons/ReadIcon'
 import { UnreadIcon } from '../Icons/UnreadIcon'
 import { permissions } from '../../services/appConfig'
@@ -13,12 +13,12 @@ type ChatListItemProps = {
     isSelected?: boolean;
     chatSessionData: ChatSession;
     onSelectChat: (chatSession: ChatSession) => void;
-    updateChatSessionReadStatus: (chatId: string, isUnread: boolean) => void
-    onDeleteChat: (chatId: string) => void
+    updateChatSessionRead状态: (chatId: string, isUnread: boolean) => void
+    on删除Chat: (chatId: string) => void
 
 }
 
-export const ChatListItem = ({ chatSessionData, isSelected, onSelectChat, updateChatSessionReadStatus, onDeleteChat }: ChatListItemProps) => {
+export const ChatListItem = ({ chatSessionData, isSelected, onSelectChat, updateChatSessionRead状态, on删除Chat }: ChatListItemProps) => {
 
     const getFormattedTime = React.useCallback((date: string) => {
         return formatDistance(new Date(date), new Date(), { addSuffix: true });
@@ -37,7 +37,7 @@ export const ChatListItem = ({ chatSessionData, isSelected, onSelectChat, update
             borderRightColor={isSelected ? "blue.500" : "transparent"}
             onClick={() => !isSelected && onSelectChat(chatSessionData)}
         >
-            {permissions.get().isOwner || permissions.get().isAdmin || permissions.get().isEditor ? <Menu>
+            {permissions.get().isOwner || permissions.get().isAdmin || permissions.get().is编辑or ? <Menu>
                 <MenuButton
                     as={IconButton}
                     aria-label='Options'
@@ -61,7 +61,7 @@ export const ChatListItem = ({ chatSessionData, isSelected, onSelectChat, update
                                 icon={<UnreadIcon />}
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    updateChatSessionReadStatus(chatSessionData._id, false)
+                                    updateChatSessionRead状态(chatSessionData._id, false)
                                 }}>
                                 Mark as read
                         </MenuItem>
@@ -72,7 +72,7 @@ export const ChatListItem = ({ chatSessionData, isSelected, onSelectChat, update
                                 icon={<ReadIcon />}
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    updateChatSessionReadStatus(chatSessionData._id, true)
+                                    updateChatSessionRead状态(chatSessionData._id, true)
                                 }}>
                                 Mark as unread
                     </MenuItem>
@@ -80,12 +80,12 @@ export const ChatListItem = ({ chatSessionData, isSelected, onSelectChat, update
                      <MenuItem
                         fontSize={14}
                         borderRadius={6}
-                        icon={<DeleteIcon />}
+                        icon={<删除Icon />}
                         onClick={(e) => {
                             e.stopPropagation();
-                            onDeleteChat(chatSessionData._id)
+                            on删除Chat(chatSessionData._id)
                         }}>
-                        Delete chat
+                        删除 chat
                     </MenuItem>
                 </MenuList>
             </Menu>: null}

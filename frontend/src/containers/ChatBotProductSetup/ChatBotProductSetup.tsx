@@ -46,10 +46,10 @@ import {
 	ModalHeader,
 	ModalFooter,
 	ModalBody,
-	ModalCloseButton,
+	Modal关闭Button,
 } from '@chakra-ui/react'
 
-import classNames from 'classnames';
+import class名称s from 'classnames';
 
 import { useEffect, useRef } from "react";
 import { Formik, Form, Field } from "formik";
@@ -62,7 +62,7 @@ import ReactMarkdown from "react-markdown";
 import { Paginator } from "../../widgets/Paginator/Paginator";
 import { SectionTitle } from "../../components/SectionTitle/SectionTitle";
 import CustomDropzone from "../../components/FileDropzone/CustomDropzone";
-import { RiDeleteBin5Line } from "react-icons/ri";
+import { Ri删除Bin5Line } from "react-icons/ri";
 import { NoDataFineTuneIcon } from "../../components/Icons/noData/NoDataFineTuneIcon";
 
 interface FormValues {
@@ -82,19 +82,19 @@ interface ChatBotProductSetupProps {
 	showSecondaryButton?: boolean;
 	defaultExcludedPaths?: string[];
 	defaultIncludedPaths?: string[];
-	defaultProductDescription?: string;
+	defaultProduct描述?: string;
 	defaultWebsite?: string;
-	showDescription?: boolean;
+	show描述?: boolean;
 	crawlDataLoading?: boolean;
 	defaultCrauledData: CrawlData;
 	defaultFiles?: File[];
 	disableTabs: boolean;
-	isSubmitting?: boolean;
-	isUploadingDocs?: boolean;
-	isSecondaryBtnSubmitting?: boolean;
+	is提交ting?: boolean;
+	is上传ingDocs?: boolean;
+	isSecondaryBtn提交ting?: boolean;
 	disableWebsiteInput?: boolean;
 	loadingText?: string;
-	disableSubmitBtnByDefault?: boolean;
+	disable提交BtnByDefault?: boolean;
 	docsData?: DocsKnowledgeData;
 	docsDataLoading?: boolean;
 }
@@ -120,35 +120,35 @@ export const ChatBotProductSetup = ({
 	onTabsChange,
 	crawlDataLoading,
 	defaultWebsite = "",
-	primaryButtonLabel = "Create Chatbot",
-	secondaryBtnLabel = "Go Back",
+	primaryButtonLabel = "创建 Chatbot",
+	secondaryBtnLabel = "Go 返回",
 	showSecondaryButton = false,
-	disableSubmitBtnByDefault = false,
+	disable提交BtnByDefault = false,
 	defaultCrauledData,
 	defaultExcludedPaths,
 	defaultIncludedPaths,
 	defaultFiles = [],
 	disableWebsiteInput = false,
 	loadingText = '',
-	isSubmitting = false,
+	is提交ting = false,
 	disableTabs = false,
-	isUploadingDocs = false,
-	isSecondaryBtnSubmitting = false,
+	is上传ingDocs = false,
+	isSecondaryBtn提交ting = false,
 	docsDataLoading = false,
 	docsData,
 }: ChatBotProductSetupProps) => {
 	const customDropzoneRef = useRef(); 
 	const toast = useToast();
 
-	const { isOpen, onOpen, onClose } = useDisclosure()
+	const { isOpen, onOpen, on关闭 } = useDisclosure()
 
 	const [crauledData, setCrauledData] = React.useState<CrawlData>(defaultCrauledData as unknown as CrawlData)
 
 	const [crauledDataDetail, setCrauledDataDetail] = React.useState<string>(defaultCrauledData as unknown as string)
 
-	const [deleteDocLoading, setDeleteDocLoading] = React.useState<boolean>(false);
+	const [deleteDocLoading, set删除DocLoading] = React.useState<boolean>(false);
 	const [localDocsData, setLocalDocsData] = React.useState<DocsKnowledgeData>(docsData as unknown as DocsKnowledgeData);
-	const [docToDelete, setDocToDelete] = React.useState<string>('0');
+	const [docTo删除, setDocTo删除] = React.useState<string>('0');
 	const [selectedTab, setSelectedTab] = React.useState<number>(0);
 
 	useEffect(() => {
@@ -179,14 +179,14 @@ export const ChatBotProductSetup = ({
 			// excludePaths = excludePaths.map((path) => {
 			// 	return (website.endsWith('/') ? website.slice(0, -1) : website) + path + '!/**/*';
 			// });
-			let chatbotName = '';
+			let chatbot名称 = '';
 			if (websiteUrl) {
-				chatbotName = getDomainFromUrl(websiteUrl);
+				chatbot名称 = getDomainFromUrl(websiteUrl);
 			} else if (files.length) {
-				chatbotName = files[0].name;
+				chatbot名称 = files[0].name;
 			}
 			const websiteData: WebsiteData = {
-				name: chatbotName,
+				name: chatbot名称,
 				websiteUrl: websiteUrl,
 				urls: [],
 				include: targetPaths,
@@ -239,8 +239,8 @@ export const ChatBotProductSetup = ({
 		onOpen();
 	}, [onOpen]);
 
-	const handleDocDelete = React.useCallback(async (knowledgeBaseId, docId) => {
-		setDeleteDocLoading(true);
+	const handleDoc删除 = React.useCallback(async (knowledgeBaseId, docId) => {
+		set删除DocLoading(true);
 		try {
 			await deleteTrainingData(knowledgeBaseId, docId);
 			const updatedResults = localDocsData?.docs.filter((data) => data._id !== docId);
@@ -262,12 +262,12 @@ export const ChatBotProductSetup = ({
 				isClosable: true,
 			});
 		} finally {
-			setDeleteDocLoading(false);
-			setDocToDelete('0');
+			set删除DocLoading(false);
+			setDocTo删除('0');
 		}
 	}, [localDocsData, toast]);
 
-	// TODO: Add proper validation
+	// TODO: 添加 proper validation
 	// const validationSchema = Yup.object().shape(
 	// 	{
 	// 		files: Yup.array().when("websiteUrl", {
@@ -287,7 +287,7 @@ export const ChatBotProductSetup = ({
 	// );
 
 	const getCrauledPaths = React.useCallback(() => {
-		if (isSubmitting) {
+		if (is提交ting) {
 			return <>
 				<VStack alignItems="center" w="100%" mb="6">
 					<VStack w="100%">
@@ -338,7 +338,7 @@ export const ChatBotProductSetup = ({
 
 				<Box>
 					<Box position="relative">
-						{crawlDataLoading ? <Box className={styles.crawlDataLoading}><Spinner color='gray.700' size="xs" /></Box> : ''}
+						{crawlDataLoading ? <Box class名称={styles.crawlDataLoading}><Spinner color='gray.700' size="xs" /></Box> : ''}
 						<TableContainer>
 							<Table size='sm'>
 								<Thead>
@@ -350,13 +350,13 @@ export const ChatBotProductSetup = ({
 									{crauledData?.urls?.map((url, index) => {
 										return (
 											<Tr key={url._id}>
-												<Td className={classNames(styles.urls, {
+												<Td class名称={class名称s(styles.urls, {
 													[styles.firstUrl]: index === 0,
 												})} maxW="400px" overflow="hidden" whiteSpace="nowrap" textOverflow="ellipsis">
 													{url.url}
-													{crawlDatLoading === url._id ? <Box className={styles.urlSpinner}><Spinner color='gray.700' size="xs" /></Box> : ''}
+													{crawlDatLoading === url._id ? <Box class名称={styles.urlSpinner}><Spinner color='gray.700' size="xs" /></Box> : ''}
 
-													<Button className={styles.urlBtn} colorScheme='gray' size='xs'
+													<Button class名称={styles.urlBtn} colorScheme='gray' size='xs'
 														onClick={() => {
 															handleURLClick(crauledData?.knowledgebaseId, url._id)
 														}}>
@@ -380,10 +380,10 @@ export const ChatBotProductSetup = ({
 			</>
 		}
 		return null
-	}, [crauledData, crawlDatLoading, crawlDataLoading, handlePageClick, handleURLClick, isSubmitting, loadingText]);
+	}, [crauledData, crawlDatLoading, crawlDataLoading, handlePageClick, handleURLClick, is提交ting, loadingText]);
 
 	const getCrawledDocs = React.useCallback(() => {
-		if (isUploadingDocs || isSubmitting) {
+		if (is上传ingDocs || is提交ting) {
 			return <>
 				<VStack alignItems="center" w="100%" mb="6">
 					<VStack w="100%">
@@ -391,7 +391,7 @@ export const ChatBotProductSetup = ({
 
 							<Spinner color='gray.700' mb="4" />
 							<Text color="gray.500">
-								{isUploadingDocs ? 'Uploading files...' : loadingText}
+								{is上传ingDocs ? '上传ing files...' : loadingText}
 							</Text>
 						</Flex>
 					</VStack>
@@ -403,7 +403,7 @@ export const ChatBotProductSetup = ({
 			return <>
 			<Box>
 				<Box position="relative">
-					{docsDataLoading ? <Box className={styles.crawlDataLoading}><Spinner color='gray.700' size="xs" /></Box> : ''}
+					{docsDataLoading ? <Box class名称={styles.crawlDataLoading}><Spinner color='gray.700' size="xs" /></Box> : ''}
 					<TableContainer>
 						<Table size='sm'>
 							<Thead>
@@ -415,12 +415,12 @@ export const ChatBotProductSetup = ({
 								{localDocsData?.docs?.map((doc, index) => {
 									return (
 										<Tr key={doc._id}>
-											<Td className={classNames(styles.urls, {
+											<Td class名称={class名称s(styles.urls, {
 												[styles.firstUrl]: index === 0,
 											})} maxW="400px" overflow="hidden" whiteSpace="nowrap" textOverflow="ellipsis" align="center">
 												<Flex alignItems="center" justifyContent="space-between">
 													{doc.title || (doc.url || '').split('/')[(doc.url || '').split('/').length - 1]}
-													{crawlDatLoading === doc._id ? <Box className={styles.urlSpinner}><Spinner color='gray.700' size="xs" /></Box> : ''}
+													{crawlDatLoading === doc._id ? <Box class名称={styles.urlSpinner}><Spinner color='gray.700' size="xs" /></Box> : ''}
 
 													<Box right="5px" top="5px" position="absolute">
 														<Button colorScheme='gray' size='xs' mr={2}
@@ -436,12 +436,12 @@ export const ChatBotProductSetup = ({
 															aria-label='Call Sage'
 															fontSize='14px'
 															size="xs"
-															isLoading={deleteDocLoading && docToDelete === doc._id}
+															isLoading={deleteDocLoading && docTo删除 === doc._id}
 															onClick={() => {
-																setDocToDelete(doc._id);
-																handleDocDelete(localDocsData.knowledgebaseId, doc._id)
+																setDocTo删除(doc._id);
+																handleDoc删除(localDocsData.knowledgebaseId, doc._id)
 															}}
-															icon={<RiDeleteBin5Line />}
+															icon={<Ri删除Bin5Line />}
 														/>
 													</Box>
 												</Flex>
@@ -466,7 +466,7 @@ export const ChatBotProductSetup = ({
 			</>
 		}
 		return null
-	}, [isUploadingDocs, localDocsData, handleDocsPageClick, handleURLClick, handleDocDelete, deleteDocLoading, docToDelete, crawlDatLoading, docsDataLoading, loadingText, isSubmitting]);
+	}, [is上传ingDocs, localDocsData, handleDocsPageClick, handleURLClick, handleDoc删除, deleteDocLoading, docTo删除, crawlDatLoading, docsDataLoading, loadingText, is提交ting]);
 
 	const handleTabChange = React.useCallback((index) => {
 		setSelectedTab(index);
@@ -483,7 +483,7 @@ export const ChatBotProductSetup = ({
 						exclude: defaultExcludedPaths,
 						files: defaultFiles,
 					}}
-					onSubmit={async () => { }}
+					on提交={async () => { }}
 					// validationSchema={validationSchema}
 				>
 					{({ values, isValid, dirty }) => (
@@ -499,8 +499,8 @@ export const ChatBotProductSetup = ({
 									<HStack spacing="16" alignItems="start">
 											<Tabs variant="enclosed" w="100%" colorScheme='gray' mt="1" size="md" onChange={handleTabChange}>
 											<TabList>
-												<Tab isDisabled={isSubmitting} _focus={{ outline: "none" }} _disabled={{ cursor: "not-allowed", opacity: "0.4" }}>Website</Tab>
-												<Tab isDisabled={isSubmitting} _focus={{ outline: "none" }} _disabled={{ cursor: "not-allowed", opacity: "0.4" }}>PDF</Tab>
+												<Tab isDisabled={is提交ting} _focus={{ outline: "none" }} _disabled={{ cursor: "not-allowed", opacity: "0.4" }}>Website</Tab>
+												<Tab isDisabled={is提交ting} _focus={{ outline: "none" }} _disabled={{ cursor: "not-allowed", opacity: "0.4" }}>PDF</Tab>
 											</TabList>
 												<TabPanels>
 													<TabPanel pt="8" px={0}>
@@ -570,7 +570,7 @@ export const ChatBotProductSetup = ({
 																				placeholder="/docs"
 																			/>
 																			<FormHelperText fontSize="smaller" color="gray.400">
-																				Add only the path after the domain separated by a comma. For e.g. /docs, /features.
+																				添加 only the path after the domain separated by a comma. For e.g. /docs, /features.
 																</FormHelperText>
 
 																			<FormErrorMessage>
@@ -595,7 +595,7 @@ export const ChatBotProductSetup = ({
 																				placeholder="/privacy"
 																			/>
 																			<FormHelperText fontSize="smaller" color="gray.400">
-																				Add only the path after the domain separated by a comma. For e.g. /privacy, /terms-and-conditions.
+																				添加 only the path after the domain separated by a comma. For e.g. /privacy, /terms-and-conditions.
 																			</FormHelperText>
 
 																			<FormErrorMessage>
@@ -612,13 +612,13 @@ export const ChatBotProductSetup = ({
 														
 													</TabPanel>
 													<TabPanel pt="8">
-														<SectionTitle title="PDFs" description="Upload pdf documents to train your chatbot" />
+														<SectionTitle title="PDFs" description="上传 pdf documents to train your chatbot" />
 														<HStack spacing="10" alignItems="flex-start">
 															<Box w="50%">
 																<CustomDropzone 
 																	ref={customDropzoneRef} 
 																	name="files" 
-																	label="Upload Files" 
+																	label="上传 Files" 
 																	helperText=""
 																/>
 																</Box>
@@ -655,9 +655,9 @@ export const ChatBotProductSetup = ({
 										<Button onClick={() => {
 											onNextButtonClick(values, "secondary");
 										}} variant="outline"
-											isLoading={isSecondaryBtnSubmitting}
+											isLoading={isSecondaryBtn提交ting}
 											disabled={
-												isSecondaryBtnSubmitting
+												isSecondaryBtn提交ting
 													? !(isValid && dirty)
 													: !isValid
 											}
@@ -669,10 +669,10 @@ export const ChatBotProductSetup = ({
 									<Button
 										colorScheme="blue"
 										variant="solid"
-										isLoading={isSubmitting}
+										isLoading={is提交ting}
 										disabled={
-											!isValid || (disableSubmitBtnByDefault && (values.files.length === 0 && !values.websiteUrl)) ||
-											(!disableSubmitBtnByDefault && ((selectedTab === 0 && !values.websiteUrl) || (selectedTab === 1 && values.files.length === 0)))
+											!isValid || (disable提交BtnByDefault && (values.files.length === 0 && !values.websiteUrl)) ||
+											(!disable提交BtnByDefault && ((selectedTab === 0 && !values.websiteUrl) || (selectedTab === 1 && values.files.length === 0)))
 										}
 										onClick={() => {
 											onNextButtonClick(values, "primary");
@@ -686,25 +686,25 @@ export const ChatBotProductSetup = ({
 					)}
 				</Formik>
 
-				<Modal isOpen={isOpen} onClose={onClose} size="6xl">
+				<Modal isOpen={isOpen} on关闭={on关闭} size="6xl">
 					<ModalOverlay />
 					<ModalContent>
 						<ModalHeader>Crawled date from the webpage</ModalHeader>
-						<ModalCloseButton />
+						<Modal关闭Button />
 						<ModalBody>
 							<Alert status='info' mb="10" fontSize='sm'>
 								<AlertIcon />
 								We try to automatically strip unwanted content from the crawled data. This may remove some of your content. You can always add custom training data to improve the results.
 							</Alert>
-							<Box className="markdown-body">
+							<Box class名称="markdown-body">
 
 								<ReactMarkdown children={crauledDataDetail}></ReactMarkdown>
 							</Box>
 						</ModalBody>
 
 						<ModalFooter>
-							<Button colorScheme='blue' mr={3} onClick={onClose}>
-								Close
+							<Button colorScheme='blue' mr={3} onClick={on关闭}>
+								关闭
 							</Button>
 						</ModalFooter>
 					</ModalContent>

@@ -15,29 +15,29 @@ import {
   Text,
 } from '@chakra-ui/react';
 import React, { useCallback, useState } from 'react';
-import { DeleteIcon } from '../../components/Icons/DeleteIcon';
-import { EditIcon } from '../../components/Icons/EditIcon';
-import { UserAddIcon } from '../../components/Icons/UserAddIcon';
+import { 删除Icon } from '../../components/Icons/删除Icon';
+import { 编辑Icon } from '../../components/Icons/编辑Icon';
+import { User添加Icon } from '../../components/Icons/User添加Icon';
 import { UserIcon } from '../../components/Icons/UserIcon';
 import { ThreeDotIcon } from '../../components/Icons/ThreeDotIcon';
-import { useConfirmation } from '../../providers/providers';
+import { use确认ation } from '../../providers/providers';
 import { deleteUser, InviteUserParams } from '../../services/userServices';
-import MemberAddModal from '../MemberAddModal/MemberAddModal';
+import Member添加Modal from '../Member添加Modal/Member添加Modal';
 import { CurrentUser } from '../../services/appConfig';
 
 interface MembersProps {
   participants: InviteUserParams[];
   chatBotId: string;
-  onAddParticipant: (data: InviteUserParams) => void;
-  onDeleteParticipant: (id: string) => void;
+  on添加Participant: (data: InviteUserParams) => void;
+  on删除Participant: (id: string) => void;
 }
 
 const Members = (props: MembersProps) => {
-  const { isOpen, onOpen, onClose } = useDisclosure();
-  const { showConfirmation } = useConfirmation();
+  const { isOpen, onOpen, on关闭 } = useDisclosure();
+  const { show确认ation } = use确认ation();
   const [user, setUser] = useState<InviteUserParams>();
   const toast = useToast();
-  const onDeleteUser = useCallback(
+  const on删除User = useCallback(
     async (id?: string) => {
       if (!id) {
         toast({
@@ -54,7 +54,7 @@ const Members = (props: MembersProps) => {
           status: 'success',
           isClosable: true,
         });
-        props.onDeleteParticipant(id);
+        props.on删除Participant(id);
       } catch (error) {
         toast({
           title: `Oops! Something went wrong`,
@@ -70,14 +70,14 @@ const Members = (props: MembersProps) => {
     <Box maxWidth="800px">
       <Box display="flex" justifyContent="end" mb="8">
         <Button
-          leftIcon={<UserAddIcon />}
+          leftIcon={<User添加Icon />}
           onClick={() => {
             setUser(undefined);
             onOpen();
           }}
           colorScheme="blue"
         >
-          Add Members
+          添加 Members
         </Button>
       </Box>
       <List spacing={4}>
@@ -135,7 +135,7 @@ const Members = (props: MembersProps) => {
                     <MenuItem
                       fontSize={14}
                       borderRadius={6}
-                      icon={<EditIcon />}
+                      icon={<编辑Icon />}
                       onClick={(e) => {
                         e.stopPropagation();
                         setUser(item);
@@ -144,27 +144,27 @@ const Members = (props: MembersProps) => {
                         }, 50);
                       }}
                     >
-                      Edit role
+                      编辑 role
                     </MenuItem>
                     <MenuItem
                       fontSize={14}
                       borderRadius={6}
-                      icon={<DeleteIcon />}
+                      icon={<删除Icon />}
                       onClick={(e) => {
                         e.stopPropagation();
-                        showConfirmation(true, {
-                          title: 'Delete Chat',
+                        show确认ation(true, {
+                          title: '删除 Chat',
                           content: 'Are you sure you want to delete this user?',
-                          confirmButtonText: 'Delete',
-                          onClose: () => showConfirmation(false),
-                          onConfirm: () => {
-                            onDeleteUser(item.id);
-                            showConfirmation(false);
+                          confirmButtonText: '删除',
+                          on关闭: () => show确认ation(false),
+                          on确认: () => {
+                            on删除User(item.id);
+                            show确认ation(false);
                           },
                         });
                       }}
                     >
-                      Delete user
+                      删除 user
                     </MenuItem>
                   </MenuList>
                 </Menu>
@@ -173,15 +173,15 @@ const Members = (props: MembersProps) => {
           );
         })}
       </List>
-      <MemberAddModal
+      <Member添加Modal
         user={user}
         chatBotId={props.chatBotId}
         isOpen={isOpen}
-        onClose={() => {
+        on关闭={() => {
           setUser(undefined);
-          onClose();
+          on关闭();
         }}
-        onAddParticipant={props.onAddParticipant}
+        on添加Participant={props.on添加Participant}
       />
     </Box>
   );

@@ -44,7 +44,7 @@ export interface PermissionsType {
     isOwner?: boolean;
     isAdmin?: boolean;
     isReader?: boolean;
-    isEditor?: boolean;
+    is编辑or?: boolean;
   }
   export interface Permissions {
     permission: PermissionsType;
@@ -61,7 +61,7 @@ export interface PermissionsType {
         isOwner: this.permission.isOwner,
         isAdmin: this.permission.isAdmin,
         isReader: this.permission.isReader,
-        isEditor: this.permission.isEditor,
+        is编辑or: this.permission.is编辑or,
       };
     },
   };

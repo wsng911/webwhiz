@@ -10,11 +10,11 @@ type ChatListProps = {
     selectedChat?: ChatSession;
     onPageChange: (page: number) => void;
     onSelectChat: (chatSession: ChatSession) => void;
-    updateChatSessionReadStatus: (chatId: string, isUnread: boolean) => void
-    onDeleteChat: (chatId: string) => void
+    updateChatSessionRead状态: (chatId: string, isUnread: boolean) => void
+    on删除Chat: (chatId: string) => void
 }
 
-export const ChatList = ({ isChatListLoading, chatSessionsPage, selectedChat, onPageChange, onSelectChat, updateChatSessionReadStatus, onDeleteChat }: ChatListProps) => {
+export const ChatList = ({ isChatListLoading, chatSessionsPage, selectedChat, onPageChange, onSelectChat, updateChatSessionRead状态, on删除Chat }: ChatListProps) => {
 
     return (
         <Box w="450px" pos="relative" display={'flex'} flexDirection={'column'} justifyContent={'space-between'} borderRight="1px"
@@ -50,8 +50,8 @@ export const ChatList = ({ isChatListLoading, chatSessionsPage, selectedChat, on
                                     isSelected={selectedChat?._id === chatSession._id}
                                     chatSessionData={chatSession}
                                     onSelectChat={() => onSelectChat(chatSession)}
-                                    updateChatSessionReadStatus={updateChatSessionReadStatus}
-                                    onDeleteChat={onDeleteChat}
+                                    updateChatSessionRead状态={updateChatSessionRead状态}
+                                    on删除Chat={on删除Chat}
                                 />
                             ))
                     }

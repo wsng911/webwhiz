@@ -12,7 +12,7 @@ export interface DocsKnowledgeData {
     knowledgebaseId: string;
 }
 
-export enum KnowledgebaseStatus {
+export enum Knowledgebase状态 {
     CREATED = 'CREATED',
     CRAWLING = 'CRAWLING',
     CRAWLED = 'CRAWLED',
@@ -39,7 +39,7 @@ export interface CrawlDataDetail {
     content: string;
     createdAt: string;
     knowledgebaseId: "64588edb0d197ba22fe686b9"
-    status: KnowledgebaseStatus;
+    status: Knowledgebase状态;
     title: string;
     type: "WEBPAGE" | "CUSTOM"
     updatedAt: string;
@@ -75,10 +75,10 @@ export interface ChatBotCustomizeData {
     showAsPopup: boolean;
     popupDelay: number;
     offlineMessage: boolean;
-    adminEmail: string,
+    admin邮箱: string,
     enableHumanChat: boolean;
-    collectEmail: boolean,
-    collectEmailText: string,
+    collect邮箱: boolean,
+    collect邮箱Text: string,
     welcomeMessage?: string;
     customCSS: string;
     questionExamples: {
@@ -92,7 +92,7 @@ export interface ChatBotCustomizeData {
     offlineMsgTabHeader: string;
     readMoreText: string;
     offlineMsgHeading: string;
-    offlineMsgDescription: string;
+    offlineMsg描述: string;
     nameFieldLabel: string;
     nameFieldPlaceholder: string;
     emailFieldLabel: string;
@@ -100,11 +100,11 @@ export interface ChatBotCustomizeData {
     msgFieldLabel: string;
     msgFieldPlaceholder: string;
     requiredFieldMsg: string;
-    invalidEmailMsg: string;
-    formSubmitBtnLabel: string;
-    formSubmitBtnSubmittingText: string;
-    formSubmitSuccessMsg: string;
-    formSubmitErrorMsg: string;
+    invalid邮箱Msg: string;
+    form提交BtnLabel: string;
+    form提交Btn提交tingText: string;
+    form提交SuccessMsg: string;
+    form提交ErrorMsg: string;
     formSendAgainBtnLabel: string;
     formTryAgainBtnLabel: string;
     model: string;
@@ -136,7 +136,7 @@ export interface Knowledgebase {
     model: string;
     prompt: string;
     defaultAnswer: string;
-    adminEmail: string;
+    admin邮箱: string;
     customDomain: string
 }
 
@@ -207,7 +207,7 @@ export interface SubscriptionData {
 export interface ChatSessionDetail {
     _id: string;
     knowledgebaseId: string;
-    kbName: string;
+    kb名称: string;
     defaultAnswer: null;
     prompt: null;
     isDemo: null;

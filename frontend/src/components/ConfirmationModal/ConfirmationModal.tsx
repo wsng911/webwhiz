@@ -2,7 +2,7 @@ import {
   Button,
   Modal,
   ModalBody,
-  ModalCloseButton,
+  Modal关闭Button,
   ModalContent,
   ModalFooter,
   ModalHeader,
@@ -10,50 +10,50 @@ import {
 } from '@chakra-ui/react';
 import React, { ReactNode, useState, useEffect } from 'react';
 
-export interface ConfirmationModalProps {
+export interface 确认ationModalProps {
   isOpen: boolean;
-  onClose: () => void;
-  onConfirm: () => void;
+  on关闭: () => void;
+  on确认: () => void;
   title: string;
   content: ReactNode | string;
   confirmButtonText?: string;
   cancelButtonText?: string;
 }
 
-const ConfirmationModal = ({
+const 确认ationModal = ({
   isOpen,
-  onClose,
-  onConfirm,
+  on关闭,
+  on确认,
   title,
   content,
-  confirmButtonText = 'Confirm',
-  cancelButtonText = 'Cancel'
-}: ConfirmationModalProps) => {
-  const [disableConfirmationBtn, setDisableConfirmationBtn] = useState(false);
-  const onConfirmation = () => {
-    setDisableConfirmationBtn(true);
-    onConfirm()
+  confirmButtonText = '确认',
+  cancelButtonText = '取消'
+}: 确认ationModalProps) => {
+  const [disable确认ationBtn, setDisable确认ationBtn] = useState(false);
+  const on确认ation = () => {
+    setDisable确认ationBtn(true);
+    on确认()
   };
   useEffect(() => {
     setTimeout(() => {
-      setDisableConfirmationBtn(false);
+      setDisable确认ationBtn(false);
     }, 200);
   }, [isOpen]);
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
+    <Modal isOpen={isOpen} on关闭={on关闭}>
       <ModalOverlay />
       <ModalContent>
         <ModalHeader>{title}</ModalHeader>
-        <ModalCloseButton />
+        <Modal关闭Button />
         <ModalBody>
           {content}
         </ModalBody>
         <ModalFooter>
-          <Button colorScheme='gray' mr={3} onClick={onClose}>
+          <Button colorScheme='gray' mr={3} onClick={on关闭}>
             {cancelButtonText}
           </Button>
-          <Button disabled={disableConfirmationBtn} colorScheme='red' onClick={onConfirmation}>
+          <Button disabled={disable确认ationBtn} colorScheme='red' onClick={on确认ation}>
             {confirmButtonText}
           </Button>
         </ModalFooter>
@@ -62,4 +62,4 @@ const ConfirmationModal = ({
   )
 }
 
-export default ConfirmationModal;
+export default 确认ationModal;

@@ -4,7 +4,7 @@ interface IconProps extends HTMLAttributes<SVGElement> {
   width?: number;
   height?: number;
 }
-export const EditIcon = ({
+export const 编辑Icon = ({
   width = 18,
   height = 18,
   ...restProps

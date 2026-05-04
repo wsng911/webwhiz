@@ -1,6 +1,6 @@
 import {
 	Alert,
-	AlertDescription,
+	Alert描述,
 	AlertDialog,
 	AlertDialogBody,
 	AlertDialogContent, AlertDialogFooter,
@@ -16,10 +16,10 @@ import {
 	Spinner, Text,
 	useDisclosure, useToast, VStack
 } from "@chakra-ui/react";
-import classNames from "classnames";
+import class名称s from "classnames";
 import * as React from "react";
 import { useEffect } from "react";
-import { RiDeleteBin5Line } from "react-icons/ri";
+import { Ri删除Bin5Line } from "react-icons/ri";
 import {
 	Link,
 	RouteComponentProps,
@@ -31,13 +31,13 @@ import { ChatBot } from "../../components/ChatBot/ChatBot";
 import { NoDataFineTuneIcon } from "../../components/Icons/noData/NoDataFineTuneIcon";
 import { SectionTitle } from "../../components/SectionTitle/SectionTitle";
 import { CurrentUser, permissions, User } from "../../services/appConfig";
-import { addTrainingDoc, customizeWidget, deleteTrainingData, fetchKnowledgebaseCrawlData, fetchKnowledgebaseCrawlDataForDocs, fetchKnowledgebaseDetails, fetcKnowledgebase, generateEmbeddings, getOfflineMessages, getTrainingData, getTrainingDataDetails, updateAdminEmail, updateDefaultAnswer, updateModelName, updatePrompt, updateWebsiteData } from "../../services/knowledgebaseService";
+import { addTrainingDoc, customizeWidget, deleteTrainingData, fetchKnowledgebaseCrawlData, fetchKnowledgebaseCrawlDataForDocs, fetchKnowledgebaseDetails, fetcKnowledgebase, generateEmbeddings, getOfflineMessages, getTrainingData, getTrainingDataDetails, updateAdmin邮箱, updateDefaultAnswer, updateModel名称, updatePrompt, updateWebsiteData } from "../../services/knowledgebaseService";
 import { getUserProfile } from "../../services/userServices";
 import { ChatBotCustomizeData, CustomDataPagination, DocsKnowledgeData, Knowledgebase, OfflineMessagePagination, ProductSetupData, TrainingData } from "../../types/knowledgebase.type";
 import { chatWidgetDefaultValues } from "../../utils/commonUtils";
 import { Paginator } from "../../widgets/Paginator/Paginator";
-import { AddTrainingData } from "../AddTrainingData/AddTrainingData";
-import { AddTrainingDataForm } from "../AddTrainingDataForm/AddTrainingDataForm";
+import { 添加TrainingData } from "../添加TrainingData/添加TrainingData";
+import { 添加TrainingDataForm } from "../添加TrainingDataForm/添加TrainingDataForm";
 import { ChatBotProductSetup } from "../ChatBotProductSetup/ChatBotProductSetup";
 import { ChatBotsCustomize } from "../ChatBotsCustomize/ChatBotsCustomize";
 import { ChatSessionsNew } from "../ChatSessions/ChatSessionsNew";
@@ -45,11 +45,11 @@ import { CustomDomain } from "../CustomDomain/CustomDomain";
 import Integrations from "../Integrations/Integrations";
 import Members from "../Members/Members";
 import { OfflineMessagesNew } from "../OfflineMessages/OfflineMessagesNew";
-import styles from "./EditChatbot.module.scss";
+import styles from "./编辑Chatbot.module.scss";
 import { WEBWHIZ_WIDGET_URL } from '../../config';
 
 
-export function validateEmailAddress(email: string) {
+export function validate邮箱添加ress(email: string) {
 	return email && !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email);
 }
 
@@ -69,23 +69,23 @@ interface MatchParams {
 }
 
 
-export type EditChatbotProps = RouteComponentProps<MatchParams>;
+export type 编辑ChatbotProps = RouteComponentProps<MatchParams>;
 
-const EditChatbot = (props: EditChatbotProps) => {
+const 编辑Chatbot = (props: 编辑ChatbotProps) => {
 	const toast = useToast();
 	let history = useHistory();
 
 	const location = useLocation();
-	const queryParams = new URLSearchParams(location.search);
+	const queryParams = new URL搜索Params(location.search);
 	const shouldActivateInviteMembers = queryParams.get('inviteMembers') === 'true';
 
 	const [user, setUser] = React.useState<User>(CurrentUser.get());
 	const [access, setAccess] = React.useState(permissions.get());
 	const defaultStep = history.location.pathname.split('/').pop() as Steps
 
-	const [isSubmitting, setIsSubmitting] = React.useState<boolean>(false);
-	const [isUploadingDocs, setIsUploadingDocs] = React.useState<boolean>(false);
-	const [questionsToDelete, setQuestionsToDelete] = React.useState<string>('0');
+	const [is提交ting, setIs提交ting] = React.useState<boolean>(false);
+	const [is上传ingDocs, setIs上传ingDocs] = React.useState<boolean>(false);
+	const [questionsTo删除, setQuestionsTo删除] = React.useState<string>('0');
 	const [chatBot, setChatbot] = React.useState<Knowledgebase>({} as Knowledgebase);
 	const [defaultCrauledData, setDefaultCrauledData] = React.useState<any>();
 
@@ -102,13 +102,13 @@ const EditChatbot = (props: EditChatbotProps) => {
 			setPrimaryButtonLabel("Update Website Data");
 			setProductSetupTab(0);
 		} else {
-			setPrimaryButtonLabel("Upload Files");
+			setPrimaryButtonLabel("上传 Files");
 			setProductSetupTab(1);
 		}
 	}, []);
 
 
-	const { isOpen: isDeleteDialogOpen, onOpen: onDeleteDialogOpen, onClose: onDeleteDialogClose } = useDisclosure();
+	const { isOpen: is删除DialogOpen, onOpen: on删除DialogOpen, on关闭: on删除Dialog关闭 } = useDisclosure();
 
 	const cancelRef = React.useRef<any>()
 
@@ -166,7 +166,7 @@ const EditChatbot = (props: EditChatbotProps) => {
 				await generateEmbeddings(chatBotId);
 			} else if (details.data.status === 'CRAWL_ERROR' || details.data.status === 'EMBEDDING_ERROR') {
 				clearInterval(interval);
-				setIsSubmitting(false);
+				setIs提交ting(false);
 				toast({
 					title: `Oops! Something went wrong`,
 					status: "error",
@@ -188,7 +188,7 @@ const EditChatbot = (props: EditChatbotProps) => {
 
 				setDefaultCrauledData(_data)
 
-				setIsSubmitting(false);
+				setIs提交ting(false);
 				toast({
 					title: `Successfully updated your chatbot`,
 					status: "success",
@@ -204,12 +204,12 @@ const EditChatbot = (props: EditChatbotProps) => {
 	const [isEmbedError, setIsEmbedError] = React.useState<boolean>(false);
 
 	const handleChatbotUpdate = React.useCallback(async (formValues)=>{
-		setIsSubmitting(true);
+		setIs提交ting(true);
 		setIsEmbedError(false)
 		if (productSetupTab === 1) {
-			setProductSetupLoadingText('Uploading files...');
+			setProductSetupLoadingText('上传ing files...');
 			if (formValues.files?.length && formValues.files.length > 0) {
-				setIsUploadingDocs(true);
+				setIs上传ingDocs(true);
 				for (const file of formValues.files) {
 					try {
 						await addTrainingDoc(chatBot._id, file);
@@ -217,7 +217,7 @@ const EditChatbot = (props: EditChatbotProps) => {
 						console.log('error', error)
 					}
 				}
-				setIsUploadingDocs(false);
+				setIs上传ingDocs(false);
 				const _docsDataResponse = await fetchKnowledgebaseCrawlDataForDocs(chatBot._id, 1);
 				const _docsData: DocsKnowledgeData = {
 					docs: _docsDataResponse.data.results,
@@ -226,7 +226,7 @@ const EditChatbot = (props: EditChatbotProps) => {
 				}
 				setDocsData(_docsData);
 			}
-			setIsSubmitting(false);
+			setIs提交ting(false);
 			return;
 		}
 
@@ -247,7 +247,7 @@ const EditChatbot = (props: EditChatbotProps) => {
 
 
 		} catch (error) {
-			setIsSubmitting(false);
+			setIs提交ting(false);
 			const errorData = error?.response?.data?.message
 			toast({
 				title: (errorData && errorData[0]) || 'Oops! Something went wrong',
@@ -284,7 +284,7 @@ const EditChatbot = (props: EditChatbotProps) => {
 					const values = {
 						...prev,
 						isAdmin: userRole === 'admin',
-						isEditor: userRole === 'editor',
+						is编辑or: userRole === 'editor',
 						isReader: userRole === 'reader',
 						isOwner:  CurrentUser.get()._id === response.data.owner
 					}
@@ -294,9 +294,9 @@ const EditChatbot = (props: EditChatbotProps) => {
 				
 				if(chatBotData.status === 'EMBEDDING_ERROR' || chatBotData.status === 'CRAWL_ERROR') {
 					setIsEmbedError(true)
-					setPrimaryButtonLabel("Create chatbot")
+					setPrimaryButtonLabel("创建 chatbot")
 				} else if(chatBotData.status !== 'READY') {
-					setIsSubmitting(true);
+					setIs提交ting(true);
 					startEmbeding(props.match.params.chatbotId)
 				}
 
@@ -356,7 +356,7 @@ const EditChatbot = (props: EditChatbotProps) => {
 		}
 	}, [props.match.params.chatbotId]);
 
-	const [deleteCustomDataLoading, setDeleteCustomDataLoading] = React.useState(false);
+	const [deleteCustomDataLoading, set删除CustomDataLoading] = React.useState(false);
 
 	const [customTrainingDataPage, setCustomTrainingDataPage] = React.useState<CustomDataPagination>({
 		pages: 0,
@@ -413,9 +413,9 @@ console.log(permissions.get(), 'permissionspermissions')
 		}
 	}, [props.match.params.chatbotId]);
 
-	const handleQuestionDelete = React.useCallback(async () => {
-		const id = questionsToDelete;
-		setDeleteCustomDataLoading(true);
+	const handleQuestion删除 = React.useCallback(async () => {
+		const id = questionsTo删除;
+		set删除CustomDataLoading(true);
 		try {
 			await deleteTrainingData(props.match.params.chatbotId, id as string);
 			const updatedResults = customTrainingDataPage?.results.filter((data) => data._id !== id);
@@ -436,13 +436,13 @@ console.log(permissions.get(), 'permissionspermissions')
 				isClosable: true,
 			});
 		} finally {
-			setDeleteCustomDataLoading(false);
-			setQuestionsToDelete('0');
-			onDeleteDialogClose();
+			set删除CustomDataLoading(false);
+			setQuestionsTo删除('0');
+			on删除Dialog关闭();
 		}
 
 
-	}, [onDeleteDialogClose, props.match.params.chatbotId, questionsToDelete, toast, customTrainingDataPage]);
+	}, [on删除Dialog关闭, props.match.params.chatbotId, questionsTo删除, toast, customTrainingDataPage]);
 
 
 	const goToStep = React.useCallback((step: Steps) => {
@@ -450,7 +450,7 @@ console.log(permissions.get(), 'permissionspermissions')
 		history.push(`/app/edit-chatbot/${props.match.params.chatbotId}/${step}${shouldActivateInviteMembers ? '?inviteMembers=true' : ''}`);
 	}, []);
 
-	const handleTrainingDataSave = React.useCallback((values) => {
+	const handleTrainingData保存 = React.useCallback((values) => {
 		console.log("values", values);
 
 		setCustomTrainingDataPage(prevPage => ({
@@ -477,7 +477,7 @@ console.log(permissions.get(), 'permissionspermissions')
 	
 
 
-	const getAddToWebsiteContent = React.useCallback(() => {
+	const get添加ToWebsiteContent = React.useCallback(() => {
 		// if (user && user?.subscriptionData?.name === 'FREE') {
 		// 	return <VStack
 		// 		alignItems="center"
@@ -514,7 +514,7 @@ console.log(permissions.get(), 'permissionspermissions')
 			<VStack alignItems="start">
 				<Heading fontSize="md">Chatbot with Launcher Icon</Heading>
 				<Text color="gray.500" fontSize="sm">A launcher icon will be displayed at the corner of your website. Once clicked, the full chat interface will appear.</Text>
-				<Box className={styles.codeBlock}>
+				<Box class名称={styles.codeBlock}>
 					<span style={{ color: '#808080' }}>&lt;<span style={{ color: '#ed6a43' }}>script</span>
 						<span style={{ color: '#0086b3' }}> id</span>=<span style={{ color: '#183691' }}>"__webwhizSdk__"</span><span style={{ color: '#0086b3', paddingLeft: '4px' }}> data-chatbot-id</span>=<span style={{ color: '#183691' }}>"{chatBot._id}"</span>
 						<br></br>
@@ -528,8 +528,8 @@ console.log(permissions.get(), 'permissionspermissions')
 						colorScheme="blue"
 						variant="solid"
 						size="sm"
-						isLoading={isSubmitting}
-						isDisabled={isSubmitting}
+						isLoading={is提交ting}
+						isDisabled={is提交ting}
 						onClick={() => {
 							navigator.clipboard.writeText(
 								`<script id="__webwhizSdk__" src="${WEBWHIZ_WIDGET_URL}/webwhiz-sdk.js" data-chatbot-id="${chatBot._id}"></script>`
@@ -541,14 +541,14 @@ console.log(permissions.get(), 'permissionspermissions')
 							});
 						}}
 					>
-						Copy code
+						复制 code
 					</Button>
 				</HStack>
 			</VStack>
 			<VStack alignItems="start">
 				<Heading fontSize="md">Embedded Chat Interface (No Launcher)</Heading>
 				<Text color="gray.500" fontSize="sm">Chat interface is permanently displayed on your web page without a launcher icon.</Text>
-				<Box className={styles.codeBlock}>
+				<Box class名称={styles.codeBlock}>
 					<span style={{ color: '#808080' }}>&lt;<span style={{ color: '#ed6a43' }}>iframe</span>
 						<span style={{ color: '#0086b3', paddingLeft: '4px' }}> width</span>=<span style={{ color: '#183691' }}>"500px"</span>
 						<span style={{ color: '#0086b3', paddingLeft: '4px' }}> height</span>=<span style={{ color: '#183691' }}>"700px"</span>
@@ -564,8 +564,8 @@ console.log(permissions.get(), 'permissionspermissions')
 						colorScheme="blue"
 						variant="solid"
 						size="sm"
-						isLoading={isSubmitting}
-						isDisabled={isSubmitting}
+						isLoading={is提交ting}
+						isDisabled={is提交ting}
 						onClick={() => {
 							navigator.clipboard.writeText(
 								`<iframe width="500px" height="700px" frameborder="0"
@@ -579,16 +579,16 @@ console.log(permissions.get(), 'permissionspermissions')
 							});
 						}}
 					>
-						Copy code
+						复制 code
 					</Button>
 				</HStack>
 			</VStack>
 			<VStack alignItems="start">
-				<Heading fontSize="md">Public Link to Chat Interface</Heading>
+				<Heading fontSize="md">公开 Link to Chat Interface</Heading>
 				<Text color="gray.500" fontSize="sm">
-					Share the chat interface with anyone with the below unique link.
+					分享 the chat interface with anyone with the below unique link.
 				</Text>
-				<Box className={styles.codeBlock}>
+				<Box class名称={styles.codeBlock}>
 					<span style={{color: '#0086b3'}}>{WEBWHIZ_WIDGET_URL}/?kbId={chatBot._id}&embed=true&hide-chat-actions=true</span>
 				</Box>
 				<HStack mt="6">
@@ -596,8 +596,8 @@ console.log(permissions.get(), 'permissionspermissions')
 						colorScheme="blue"
 						variant="solid"
 						size="sm"
-						isLoading={isSubmitting}
-						isDisabled={isSubmitting}
+						isLoading={is提交ting}
+						isDisabled={is提交ting}
 						onClick={() => {
 							navigator.clipboard.writeText(
 								`${WEBWHIZ_WIDGET_URL}/?kbId=${chatBot._id}&embed=true&hide-chat-actions=true`
@@ -609,13 +609,13 @@ console.log(permissions.get(), 'permissionspermissions')
 							});
 						}}
 					>
-						Copy link
+						复制 link
 					</Button>
 				</HStack>
 			</VStack>
 		</VStack>
 
-	}, [chatBot._id, isSubmitting, toast]);
+	}, [chatBot._id, is提交ting, toast]);
 
 	const getCustomDataComponent = React.useCallback(() => {
 
@@ -650,7 +650,7 @@ console.log(permissions.get(), 'permissionspermissions')
 		}
 
 		return <>
-			<Box w="450px" className={styles.questionCont} pos="relative">
+			<Box w="450px" class名称={styles.questionCont} pos="relative">
 				{
 					isCustomDataLoading && <Flex
 						pos="absolute"
@@ -680,7 +680,7 @@ console.log(permissions.get(), 'permissionspermissions')
 							borderRight={selectedTrainingData._id === data._id ? "2px" : "0"}
 							borderRightColor="blue.500"
 							pr="40px !important"
-							className={classNames(styles.questionTab, {
+							class名称={class名称s(styles.questionTab, {
 								[styles.activeQuestion]: selectedTrainingData && selectedTrainingData._id === data._id
 							})} key={data._id} p="3">
 							<Box 
@@ -704,18 +704,18 @@ console.log(permissions.get(), 'permissionspermissions')
 								</Text>
 							</Box>
 							<IconButton
-								className={styles.questionDeleteBtn}
+								class名称={styles.question删除Btn}
 								variant='outline'
 								colorScheme='gray'
 								aria-label='Call Sage'
 								fontSize='14px'
 								size="xs"
-								isLoading={deleteCustomDataLoading && questionsToDelete === data._id}
+								isLoading={deleteCustomDataLoading && questionsTo删除 === data._id}
 								onClick={() => {
-									setQuestionsToDelete(data._id)
-									onDeleteDialogOpen()
+									setQuestionsTo删除(data._id)
+									on删除DialogOpen()
 								}}
-								icon={<RiDeleteBin5Line />}
+								icon={<Ri删除Bin5Line />}
 							/>
 						</Box>
 					))}
@@ -731,12 +731,12 @@ console.log(permissions.get(), 'permissionspermissions')
 					<Paginator onPageChange={handleCustomDataPageChange} pageRangeDisplayed={5} pageCount={customTrainingDataPage.pages} />
 				</Box>
 			</Box>
-			<Box w="calc(100% - 450px)" overflowY="auto"  className={styles.answerCont}>
-				{isCustomDataDetailsLoading && <Box className={styles.customDataloadingCont}>	<Spinner /></Box>}
-				{selectedTrainingData && <AddTrainingDataForm knowledgeBaseId={props.match.params.chatbotId} onSubmit={handleTrainingDataUpdate} selectedTrainingData={selectedTrainingData} />}
+			<Box w="calc(100% - 450px)" overflowY="auto"  class名称={styles.answerCont}>
+				{isCustomDataDetailsLoading && <Box class名称={styles.customDataloadingCont}>	<Spinner /></Box>}
+				{selectedTrainingData && <添加TrainingDataForm knowledgeBaseId={props.match.params.chatbotId} on提交={handleTrainingDataUpdate} selectedTrainingData={selectedTrainingData} />}
 			</Box>
 		</>
-	}, [customTrainingDataPage?.results, customTrainingDataPage.pages, isCustomDataLoading, handleCustomDataPageChange, isCustomDataDetailsLoading, selectedTrainingData, props.match.params.chatbotId, handleTrainingDataUpdate, deleteCustomDataLoading, questionsToDelete, onDeleteDialogOpen]);
+	}, [customTrainingDataPage?.results, customTrainingDataPage.pages, isCustomDataLoading, handleCustomDataPageChange, isCustomDataDetailsLoading, selectedTrainingData, props.match.params.chatbotId, handleTrainingDataUpdate, deleteCustomDataLoading, questionsTo删除, on删除DialogOpen]);
 
 
 
@@ -763,9 +763,9 @@ console.log(permissions.get(), 'permissionspermissions')
 			showReadMore: chatBot.chatWidgeData?.showReadMore === undefined ? chatWidgetDefaultValues.showReadMore : chatBot.chatWidgeData?.showReadMore,
 			showAsPopup: chatBot.chatWidgeData?.showAsPopup === undefined ? chatWidgetDefaultValues.showAsPopup : chatBot.chatWidgeData?.showAsPopup,
 			popupDelay: chatBot.chatWidgeData?.popupDelay || chatWidgetDefaultValues.popupDelay,
-			collectEmailText: chatBot.chatWidgeData?.collectEmailText || chatWidgetDefaultValues.collectEmailText,
-			collectEmail: chatBot.chatWidgeData?.collectEmail,
-			adminEmail: chatBot.adminEmail || chatWidgetDefaultValues.adminEmail,
+			collect邮箱Text: chatBot.chatWidgeData?.collect邮箱Text || chatWidgetDefaultValues.collect邮箱Text,
+			collect邮箱: chatBot.chatWidgeData?.collect邮箱,
+			admin邮箱: chatBot.admin邮箱 || chatWidgetDefaultValues.admin邮箱,
 			customCSS: chatBot.chatWidgeData?.customCSS || chatWidgetDefaultValues.customCSS,
 			questionExamples: chatBot.chatWidgeData?.questionExamples || chatWidgetDefaultValues.questionExamples,
 			welcomeMessages: chatBot.chatWidgeData?.welcomeMessage ? [chatBot.chatWidgeData?.welcomeMessage] : chatBot.chatWidgeData?.welcomeMessages || chatWidgetDefaultValues.welcomeMessages,
@@ -777,7 +777,7 @@ console.log(permissions.get(), 'permissionspermissions')
 			offlineMsgTabHeader: chatBot.chatWidgeData?.offlineMsgTabHeader || chatWidgetDefaultValues.offlineMsgTabHeader,
 			readMoreText: chatBot.chatWidgeData?.readMoreText || chatWidgetDefaultValues.readMoreText,
 			offlineMsgHeading: chatBot.chatWidgeData?.offlineMsgHeading || chatWidgetDefaultValues.offlineMsgHeading,
-			offlineMsgDescription: chatBot.chatWidgeData?.offlineMsgDescription || chatWidgetDefaultValues.offlineMsgDescription,
+			offlineMsg描述: chatBot.chatWidgeData?.offlineMsg描述 || chatWidgetDefaultValues.offlineMsg描述,
 			nameFieldLabel: chatBot.chatWidgeData?.nameFieldLabel || chatWidgetDefaultValues.nameFieldLabel,
 			nameFieldPlaceholder: chatBot.chatWidgeData?.nameFieldPlaceholder || chatWidgetDefaultValues.nameFieldPlaceholder,
 			emailFieldLabel: chatBot.chatWidgeData?.emailFieldLabel || chatWidgetDefaultValues.emailFieldLabel,
@@ -785,12 +785,12 @@ console.log(permissions.get(), 'permissionspermissions')
 			msgFieldLabel: chatBot.chatWidgeData?.msgFieldLabel || chatWidgetDefaultValues.msgFieldLabel,
 			msgFieldPlaceholder: chatBot.chatWidgeData?.msgFieldPlaceholder || chatWidgetDefaultValues.msgFieldPlaceholder,
 			requiredFieldMsg: chatBot.chatWidgeData?.requiredFieldMsg || chatWidgetDefaultValues.requiredFieldMsg,
-			invalidEmailMsg: chatBot.chatWidgeData?.invalidEmailMsg || chatWidgetDefaultValues.invalidEmailMsg,
-			formSubmitBtnLabel: chatBot.chatWidgeData?.formSubmitBtnLabel || chatWidgetDefaultValues.formSubmitBtnLabel,
+			invalid邮箱Msg: chatBot.chatWidgeData?.invalid邮箱Msg || chatWidgetDefaultValues.invalid邮箱Msg,
+			form提交BtnLabel: chatBot.chatWidgeData?.form提交BtnLabel || chatWidgetDefaultValues.form提交BtnLabel,
 			enableHumanChat: chatBot.chatWidgeData?.enableHumanChat || chatWidgetDefaultValues.enableHumanChat,
-			formSubmitBtnSubmittingText: chatBot.chatWidgeData?.formSubmitBtnSubmittingText || chatWidgetDefaultValues.formSubmitBtnSubmittingText,
-			formSubmitSuccessMsg: chatBot.chatWidgeData?.formSubmitSuccessMsg || chatWidgetDefaultValues.formSubmitSuccessMsg,
-			formSubmitErrorMsg: chatBot.chatWidgeData?.formSubmitErrorMsg || chatWidgetDefaultValues.formSubmitErrorMsg,
+			form提交Btn提交tingText: chatBot.chatWidgeData?.form提交Btn提交tingText || chatWidgetDefaultValues.form提交Btn提交tingText,
+			form提交SuccessMsg: chatBot.chatWidgeData?.form提交SuccessMsg || chatWidgetDefaultValues.form提交SuccessMsg,
+			form提交ErrorMsg: chatBot.chatWidgeData?.form提交ErrorMsg || chatWidgetDefaultValues.form提交ErrorMsg,
 			formSendAgainBtnLabel: chatBot.chatWidgeData?.formSendAgainBtnLabel || chatWidgetDefaultValues.formSendAgainBtnLabel,
 			formTryAgainBtnLabel: chatBot.chatWidgeData?.formTryAgainBtnLabel || chatWidgetDefaultValues.formTryAgainBtnLabel,
 			model: chatBot.model || chatWidgetDefaultValues.model,
@@ -819,7 +819,7 @@ console.log(permissions.get(), 'permissionspermissions')
 		}
 		return (
 			<>
-				{access.isOwner || access.isAdmin || access.isEditor ? <Flex
+				{access.isOwner || access.isAdmin || access.is编辑or ? <Flex
 					h="100%"
 					direction="column"
 					style={{
@@ -839,8 +839,8 @@ console.log(permissions.get(), 'permissionspermissions')
 							history.push("/app/chat-bots/");
 						}}
 						defaultCrauledData={defaultCrauledData}
-						isSubmitting={isSubmitting}
-						isUploadingDocs={isUploadingDocs}
+						is提交ting={is提交ting}
+						is上传ingDocs={is上传ingDocs}
 						docsDataLoading={docsDataLoading}
 						docsData={docsData}
 						crawlDataLoading={crawlDataLoading}
@@ -852,7 +852,7 @@ console.log(permissions.get(), 'permissionspermissions')
 						}}
 					/>
 				</Flex> : null}
-				{access.isOwner || access.isAdmin || access.isEditor ?<Flex
+				{access.isOwner || access.isAdmin || access.is编辑or ?<Flex
 					h="100%"
 					direction="column"
 					style={{
@@ -861,21 +861,21 @@ console.log(permissions.get(), 'permissionspermissions')
 				>
                     {
                         chatBot._id && <ChatBotsCustomize
-                            onBackClick={() => {
+                            on返回Click={() => {
                                 history.push("/app/chat-bots/");
                             }}
-                            isSubmitting={isSubmitting}
+                            is提交ting={is提交ting}
                             primaryButtonLabel="Update widget style"
                             defaultCustomizationValues={getDefaultCustomizationValues()}
-														subscriptionName={user?.subscriptionData?.name}
+														subscription名称={user?.subscriptionData?.name}
 														onNextClick={async (formData: ChatBotCustomizeData) => {
 															try {
-																setIsSubmitting(true)
+																setIs提交ting(true)
 																let updatePromiseList = [];
 																
 																// Limit Change model only for paid users
 																if (user.activeSubscription !== 'FREE' && formData.model !== chatBot.model) {
-																	updatePromiseList.push(updateModelName(chatBot._id, formData.model));
+																	updatePromiseList.push(updateModel名称(chatBot._id, formData.model));
 																}
 																if (formData.prompt !== chatBot.prompt) {
 																	updatePromiseList.push(updatePrompt(chatBot._id, formData.prompt || ''));
@@ -883,8 +883,8 @@ console.log(permissions.get(), 'permissionspermissions')
 																if (formData.defaultAnswer !== chatBot.defaultAnswer) {
 																	updatePromiseList.push(updateDefaultAnswer(chatBot._id, formData.defaultAnswer || ''));
 																}
-																if (formData.adminEmail !== chatBot.adminEmail) {
-																	updatePromiseList.push(updateAdminEmail(chatBot._id, formData.adminEmail));
+																if (formData.admin邮箱 !== chatBot.admin邮箱) {
+																	updatePromiseList.push(updateAdmin邮箱(chatBot._id, formData.admin邮箱));
 																}
 
 																await Promise.all(updatePromiseList);
@@ -901,26 +901,26 @@ console.log(permissions.get(), 'permissionspermissions')
 																	isClosable: true,
 																});
 															} finally {
-																setIsSubmitting(false)
+																setIs提交ting(false)
 															}
                             }}
                         />
                     }
 					
 				</Flex>: null}
-				{access.isOwner || access.isAdmin || access.isEditor ?<Flex
+				{access.isOwner || access.isAdmin || access.is编辑or ?<Flex
 					direction="column"
 					style={{
 						display: currentStep === "add-to-site" ? "flex" : "none",
 					}}
 					h="100%" overflow="auto"
 				>
-					<SectionTitle title="Add to your website" description="Choose any of the below options to add the chatbot to your website." />
+					<SectionTitle title="添加 to your website" description="Choose any of the below options to add the chatbot to your website." />
 					<Flex direction="column" alignItems="start">
-						{getAddToWebsiteContent()}
+						{get添加ToWebsiteContent()}
 					</Flex>
 				</Flex>: null}
-				{access.isOwner || access.isAdmin || access.isEditor ?<Flex
+				{access.isOwner || access.isAdmin || access.is编辑or ?<Flex
 					direction="column"
 					style={{
 						display: currentStep === "train-custom-data" ? "flex" : "none",
@@ -931,11 +931,11 @@ console.log(permissions.get(), 'permissionspermissions')
 					<VStack alignItems="start" w="100%" position="relative">
 						<SectionTitle title="Fine tune data" description="Improve your chatbot by adding more training data. The more you add, the better its responses. Group logically & avoid lengthy inputs." />
 						<Box position="absolute" right="0" bottom="8">
-							<AddTrainingData knowledgeBaseId={props.match.params.chatbotId} onSubmit={handleTrainingDataSave} answer="" question="" />
+							<添加TrainingData knowledgeBaseId={props.match.params.chatbotId} on提交={handleTrainingData保存} answer="" question="" />
 
 						</Box>
 					</VStack>
-					<Flex w="100%" className={styles.trainingDataCont}>
+					<Flex w="100%" class名称={styles.trainingDataCont}>
 						{getCustomDataComponent()}
 					</Flex>
 				</Flex>: null}
@@ -948,7 +948,7 @@ console.log(permissions.get(), 'permissionspermissions')
 					h="100%" overflow="auto"
 				>
 					<SectionTitle title="Chat sessions" description="All the chat sessions with your customers." />
-					<Flex w="100%" className={styles.trainingDataCont}>
+					<Flex w="100%" class名称={styles.trainingDataCont}>
 						{ getChatSessionsComponent() }
 					</Flex>
 				</Flex> : null}
@@ -994,13 +994,13 @@ console.log(permissions.get(), 'permissionspermissions')
 					/>
 				{chatBot._id ? (
 					<Members
-						onDeleteParticipant={(id) => {
+						on删除Participant={(id) => {
 						const participants = chatBot.participants.filter(
 							(item) => item.id !== id,
 						);
 						setChatbot((prev) => ({ ...prev, participants }));
 						}}
-						onAddParticipant={(participant: any) => {
+						on添加Participant={(participant: any) => {
 							setChatbot((prev) => {
 								if (participant.id) {
 									const updatedParticipants = prev.participants.map((item) => {
@@ -1034,11 +1034,11 @@ console.log(permissions.get(), 'permissionspermissions')
 					h="100%" overflow="auto"
 				>
 					<SectionTitle title="Offline messages" description="Offline messages sent by your customers." />
-					<Flex w="100%" className={styles.trainingDataCont}>
+					<Flex w="100%" class名称={styles.trainingDataCont}>
 						{offlineMessages && offlineMessages.results && <OfflineMessagesNew isChatListLoading={isChatLoading} onPageChange={handleOfflinePageClick} chatSessionsPage={offlineMessages} />}
 					</Flex>
 				</Flex>
-				{access.isOwner || access.isAdmin || access.isEditor ?<Flex
+				{access.isOwner || access.isAdmin || access.is编辑or ?<Flex
 					direction="column"
 					style={{
 						display: currentStep === "chatbot" ? "flex" : "none",
@@ -1054,7 +1054,7 @@ console.log(permissions.get(), 'permissionspermissions')
 
 						</Box>
 						<Box w="50%" pos="relative" h="100%">
-							<Flex className={styles.resultTips} direction="column">
+							<Flex class名称={styles.resultTips} direction="column">
 								<Alert status='info' flexShrink={0} borderRadius="md">
 									<Text as="span" color="blue.500" mt="2px" mr="4">
 										<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1063,34 +1063,34 @@ console.log(permissions.get(), 'permissionspermissions')
 									</Text>
 									<Box>
 										<AlertTitle fontWeight="600">Not getting correct response?</AlertTitle>
-										<AlertDescription fontSize="14px" color="#004c77">
+										<Alert描述 fontSize="14px" color="#004c77">
 											It is all about the training data. Here are some ways to improve the accuracy of your chatbot.
-										</AlertDescription>
+										</Alert描述>
 									</Box>
 								</Alert>
-								<Box className={styles.resultTip}>
-									<Box className={styles.resultTipNumber} > 1</Box>
-									<Heading className={styles.resultTipHeading} fontSize="medium">Add more training Data</Heading>
-									<Text className={styles.resultTipDescg}>The more data you add, the better the chatbot response will be. You can add custom data to train in the form of question-answer pairs from the <Text as="span" cursor="pointer" textDecoration="underline" onClick={() => {
+								<Box class名称={styles.resultTip}>
+									<Box class名称={styles.resultTipNumber} > 1</Box>
+									<Heading class名称={styles.resultTipHeading} fontSize="medium">添加 more training Data</Heading>
+									<Text class名称={styles.resultTipDescg}>The more data you add, the better the chatbot response will be. You can add custom data to train in the form of question-answer pairs from the <Text as="span" cursor="pointer" textDecoration="underline" onClick={() => {
 										goToStep("train-custom-data");
 									}}>Train custom data</Text> section </Text>
 								</Box>
-								<Box className={styles.resultTip}>
-									<Box className={styles.resultTipNumber} > 2</Box>
-									<Heading className={styles.resultTipHeading} fontSize="medium">Ensure Correct Crawling of Website Pages.</Heading>
-									<Text className={styles.resultTipDescg}>verify that all the necessary pages on your website are crawled correctly. To do this, head to the <Text as="span" cursor="pointer" textDecoration="underline" onClick={() => {
+								<Box class名称={styles.resultTip}>
+									<Box class名称={styles.resultTipNumber} > 2</Box>
+									<Heading class名称={styles.resultTipHeading} fontSize="medium">Ensure Correct Crawling of Website Pages.</Heading>
+									<Text class名称={styles.resultTipDescg}>verify that all the necessary pages on your website are crawled correctly. To do this, head to the <Text as="span" cursor="pointer" textDecoration="underline" onClick={() => {
 										goToStep("product-setup");
 									}}>Data sources</Text> tab and click on the "View Crawled Data" button. </Text>
 								</Box>
-								<Box className={styles.resultTip}>
-									<Box className={styles.resultTipNumber} > 3</Box>
-									<Heading className={styles.resultTipHeading} fontSize="medium">Train Chatbot with Previous Support Questions</Heading>
-									<Text className={styles.resultTipDescg}>To reduce the number of repetitive emails and inquiries, make sure to train your chatbot with past support questions and answers. </Text>
+								<Box class名称={styles.resultTip}>
+									<Box class名称={styles.resultTipNumber} > 3</Box>
+									<Heading class名称={styles.resultTipHeading} fontSize="medium">Train Chatbot with Previous Support Questions</Heading>
+									<Text class名称={styles.resultTipDescg}>To reduce the number of repetitive emails and inquiries, make sure to train your chatbot with past support questions and answers. </Text>
 								</Box>
-								<Box className={styles.resultTip}>
-									<Box className={styles.resultTipNumber} > 4</Box>
-									<Heading className={styles.resultTipHeading} fontSize="medium">Contact Us</Heading>
-									<Text className={styles.resultTipDescg}>Still not statisfied? Email us at <a href="mailto:hi@webwhiz.ai" style={{ textDecoration: 'underline' }}>hi@webwhiz.ai</a> or schedule a <a href="https://tidycal.com/neravath/webwhiz-15-minute-meeting" target="_blank" style={{ textDecoration: 'underline' }}>meeting.</a> We'll help you with the setup </Text>
+								<Box class名称={styles.resultTip}>
+									<Box class名称={styles.resultTipNumber} > 4</Box>
+									<Heading class名称={styles.resultTipHeading} fontSize="medium">Contact Us</Heading>
+									<Text class名称={styles.resultTipDescg}>Still not statisfied? 邮箱 us at <a href="mailto:hi@webwhiz.ai" style={{ textDecoration: 'underline' }}>hi@webwhiz.ai</a> or schedule a <a href="https://tidycal.com/neravath/webwhiz-15-minute-meeting" target="_blank" style={{ textDecoration: 'underline' }}>meeting.</a> We'll help you with the setup </Text>
 								</Box>
 							</Flex>
 						</Box>
@@ -1098,7 +1098,7 @@ console.log(permissions.get(), 'permissionspermissions')
 				</Flex> : null}
 			</>
 		);
-	}, [chatBot._id, chatBot.websiteData?.websiteUrl, chatBot.customDomain, chatBot.participants, chatBot.chatWidgeData, access.isAdmin, access.isEditor, access.isOwner, currentStep, getCrawlDataPagination, getDocsDataPagination, getExcludedPaths, getIncludedPaths, handleTabChange, defaultCrauledData, isSubmitting, isUploadingDocs, docsDataLoading, docsData, crawlDataLoading, productSetupLoadingText, primaryButtonLabel, getDefaultCustomizationValues, user?.subscriptionData?.name, getAddToWebsiteContent, props.match.params.chatbotId, handleTrainingDataSave, getCustomDataComponent, getChatSessionsComponent, offlineMessages, isChatLoading, handleOfflinePageClick, history, handleChatbotUpdate, toast, goToStep]);
+	}, [chatBot._id, chatBot.websiteData?.websiteUrl, chatBot.customDomain, chatBot.participants, chatBot.chatWidgeData, access.isAdmin, access.is编辑or, access.isOwner, currentStep, getCrawlDataPagination, getDocsDataPagination, getExcludedPaths, getIncludedPaths, handleTabChange, defaultCrauledData, is提交ting, is上传ingDocs, docsDataLoading, docsData, crawlDataLoading, productSetupLoadingText, primaryButtonLabel, getDefaultCustomizationValues, user?.subscriptionData?.name, get添加ToWebsiteContent, props.match.params.chatbotId, handleTrainingData保存, getCustomDataComponent, getChatSessionsComponent, offlineMessages, isChatLoading, handleOfflinePageClick, history, handleChatbotUpdate, toast, goToStep]);
 
 	const getEmbedErrorComponent = React.useCallback(() => {
 		if(!isEmbedError) return null;
@@ -1113,7 +1113,7 @@ console.log(permissions.get(), 'permissionspermissions')
 			<Flex shrink={0} alignItems="center" w="100%" justifyContent="start" h="48px" bg="blue.500" color="white" pl="5">
 				<Link to="/app/chat-bots/">
 					<Flex alignItems="center">
-						<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" className="css-i6dzq1"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+						<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class名称="css-i6dzq1"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
 						<Heading ml="2" color="white" fontSize="14" fontWeight="400">Chatbots</Heading>
 					</Flex>
 				</Link>
@@ -1132,15 +1132,15 @@ console.log(permissions.get(), 'permissionspermissions')
 						flexShrink={0}
 						borderRadius="lg"
 						pt="8"
-						className={styles.sidebar}
+						class名称={styles.sidebar}
 					>
-						<Box className={styles.title}>{chatBot.name}</Box>
+						<Box class名称={styles.title}>{chatBot.name}</Box>
 						<List spacing={2}>
-							{access.isOwner || access.isAdmin || access.isEditor ? <ListItem
+							{access.isOwner || access.isAdmin || access.is编辑or ? <ListItem
 								display="flex"
 								alignItems="center"
 								fontSize="md"
-								className={currentStep === "product-setup" ? styles.active : ""}
+								class名称={currentStep === "product-setup" ? styles.active : ""}
 								cursor="pointer"
 								onClick={() => {
 									goToStep("product-setup");
@@ -1152,11 +1152,11 @@ console.log(permissions.get(), 'permissionspermissions')
 
 								Data sources
 							</ListItem> : null}
-							{access.isOwner || access.isAdmin || access.isEditor ?<ListItem
+							{access.isOwner || access.isAdmin || access.is编辑or ?<ListItem
 								display="flex"
 								alignItems="center"
 								fontSize="md"
-								className={currentStep === "train-custom-data" ? styles.active : ""}
+								class名称={currentStep === "train-custom-data" ? styles.active : ""}
 								cursor="pointer"
 								onClick={() => {
 									goToStep("train-custom-data");
@@ -1172,7 +1172,7 @@ console.log(permissions.get(), 'permissionspermissions')
 								display="flex"
 								alignItems="center"
 								fontSize="md"
-								className={currentStep === "chat-sessions" ? styles.active : ""}
+								class名称={currentStep === "chat-sessions" ? styles.active : ""}
 								cursor="pointer"
 								onClick={() => {
 									goToStep("chat-sessions");
@@ -1188,7 +1188,7 @@ console.log(permissions.get(), 'permissionspermissions')
 								display="flex"
 								alignItems="center"
 								fontSize="md"
-								className={currentStep === "offline-messages" ? styles.active : ""}
+								class名称={currentStep === "offline-messages" ? styles.active : ""}
 								cursor="pointer"
 								onClick={() => {
 									goToStep("offline-messages");
@@ -1202,7 +1202,7 @@ console.log(permissions.get(), 'permissionspermissions')
 								Offline messages
 							</ListItem>
 							{/* You can also use custom icons from react-icons */}
-							{access.isOwner || access.isAdmin || access.isEditor ?<ListItem
+							{access.isOwner || access.isAdmin || access.is编辑or ?<ListItem
 								display="flex"
 								alignItems="center"
 								fontSize="md"
@@ -1210,7 +1210,7 @@ console.log(permissions.get(), 'permissionspermissions')
 								onClick={() => {
 									goToStep("customize");
 								}}
-								className={currentStep === "customize" ? styles.active : ""}
+								class名称={currentStep === "customize" ? styles.active : ""}
 							>
 								<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 									<path d="M2 12C2 17.5228 6.47715 22 12 22C13.6569 22 15 20.6569 15 19V18.5C15 18.0356 15 17.8034 15.0257 17.6084C15.2029 16.2622 16.2622 15.2029 17.6084 15.0257C17.8034 15 18.0356 15 18.5 15H19C20.6569 15 22 13.6569 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -1221,7 +1221,7 @@ console.log(permissions.get(), 'permissionspermissions')
 
 								Customize
 							</ListItem>: null}
-							{access.isOwner || access.isAdmin || access.isEditor ?<ListItem
+							{access.isOwner || access.isAdmin || access.is编辑or ?<ListItem
 								display="flex"
 								alignItems="center"
 								fontSize="md"
@@ -1229,16 +1229,16 @@ console.log(permissions.get(), 'permissionspermissions')
 								onClick={() => {
 									goToStep("add-to-site");
 								}}
-								className={currentStep === "add-to-site" ? styles.active : ""}
+								class名称={currentStep === "add-to-site" ? styles.active : ""}
 							>
 								<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 									<path d="M22 9H2M14 17.5L16.5 15L14 12.5M10 12.5L7.5 15L10 17.5M2 7.8L2 16.2C2 17.8802 2 18.7202 2.32698 19.362C2.6146 19.9265 3.07354 20.3854 3.63803 20.673C4.27976 21 5.11984 21 6.8 21H17.2C18.8802 21 19.7202 21 20.362 20.673C20.9265 20.3854 21.3854 19.9265 21.673 19.362C22 18.7202 22 17.8802 22 16.2V7.8C22 6.11984 22 5.27977 21.673 4.63803C21.3854 4.07354 20.9265 3.6146 20.362 3.32698C19.7202 3 18.8802 3 17.2 3L6.8 3C5.11984 3 4.27976 3 3.63803 3.32698C3.07354 3.6146 2.6146 4.07354 2.32698 4.63803C2 5.27976 2 6.11984 2 7.8Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 								</svg>
 
 
-								Add to site
+								添加 to site
 							</ListItem>: null}
-							{access.isOwner || access.isAdmin || access.isEditor ? <ListItem
+							{access.isOwner || access.isAdmin || access.is编辑or ? <ListItem
 								display="flex"
 								alignItems="center"
 								fontSize="md"
@@ -1246,7 +1246,7 @@ console.log(permissions.get(), 'permissionspermissions')
 								onClick={() => {
 									goToStep("chatbot");
 								}}
-								className={currentStep === "chatbot" ? styles.active : ""}
+								class名称={currentStep === "chatbot" ? styles.active : ""}
 							>
 								<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 									<path d="M8.5 12.5C8.5 12.5 9.8125 14 12 14C14.1875 14 15.5 12.5 15.5 12.5M14.75 7.5H14.76M9.25 7.5H9.26M7 18V20.3355C7 20.8684 7 21.1348 7.10923 21.2716C7.20422 21.3906 7.34827 21.4599 7.50054 21.4597C7.67563 21.4595 7.88367 21.2931 8.29976 20.9602L10.6852 19.0518C11.1725 18.662 11.4162 18.4671 11.6875 18.3285C11.9282 18.2055 12.1844 18.1156 12.4492 18.0613C12.7477 18 13.0597 18 13.6837 18H16.2C17.8802 18 18.7202 18 19.362 17.673C19.9265 17.3854 20.3854 16.9265 20.673 16.362C21 15.7202 21 14.8802 21 13.2V7.8C21 6.11984 21 5.27976 20.673 4.63803C20.3854 4.07354 19.9265 3.6146 19.362 3.32698C18.7202 3 17.8802 3 16.2 3H7.8C6.11984 3 5.27976 3 4.63803 3.32698C4.07354 3.6146 3.6146 4.07354 3.32698 4.63803C3 5.27976 3 6.11984 3 7.8V14C3 14.93 3 15.395 3.10222 15.7765C3.37962 16.8117 4.18827 17.6204 5.22354 17.8978C5.60504 18 6.07003 18 7 18ZM15.25 7.5C15.25 7.77614 15.0261 8 14.75 8C14.4739 8 14.25 7.77614 14.25 7.5C14.25 7.22386 14.4739 7 14.75 7C15.0261 7 15.25 7.22386 15.25 7.5ZM9.75 7.5C9.75 7.77614 9.52614 8 9.25 8C8.97386 8 8.75 7.77614 8.75 7.5C8.75 7.22386 8.97386 7 9.25 7C9.52614 7 9.75 7.22386 9.75 7.5Z" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -1254,7 +1254,7 @@ console.log(permissions.get(), 'permissionspermissions')
 
 								Try ChatBot
 							</ListItem> : null}
-							{access.isOwner || access.isAdmin || access.isEditor ?<ListItem
+							{access.isOwner || access.isAdmin || access.is编辑or ?<ListItem
 								display="flex"
 								alignItems="center"
 								fontSize="md"
@@ -1262,7 +1262,7 @@ console.log(permissions.get(), 'permissionspermissions')
 								onClick={() => {
 									goToStep("custom-domain");
 								}}
-								className={currentStep === "custom-domain" ? styles.active : ""}
+								class名称={currentStep === "custom-domain" ? styles.active : ""}
 							>
 								<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 									<path d="M12 2C15 4 15.9228 8.29203 16 12C15.9228 15.708 15 20 12 22M12 2C9 4 8.07725 8.29203 8 12C8.07725 15.708 9 20 12 22M12 2C6.47715 2 2 6.47715 2 12M12 2C17.5228 2 22 6.47715 22 12M12 22C17.5229 22 22 17.5228 22 12M12 22C6.47716 22 2 17.5228 2 12M22 12C20 15 15.708 15.9228 12 16C8.29203 15.9228 4 15 2 12M22 12C20 9 15.708 8.07725 12 8C8.29203 8.07725 4 9 2 12" stroke="currentcolor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -1279,7 +1279,7 @@ console.log(permissions.get(), 'permissionspermissions')
 								onClick={() => {
 									goToStep("members");
 								}}
-								className={currentStep === "members" ? styles.active : ""}
+								class名称={currentStep === "members" ? styles.active : ""}
 							>
 								<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 									<path d="M22 21V19C22 17.1362 20.7252 15.5701 19 15.126M15.5 3.29076C16.9659 3.88415 18 5.32131 18 7C18 8.67869 16.9659 10.1159 15.5 10.7092M17 21C17 19.1362 17 18.2044 16.6955 17.4693C16.2895 16.4892 15.5108 15.7105 14.5307 15.3045C13.7956 15 12.8638 15 11 15H8C6.13623 15 5.20435 15 4.46927 15.3045C3.48915 15.7105 2.71046 16.4892 2.30448 17.4693C2 18.2044 2 19.1362 2 21M13.5 7C13.5 9.20914 11.7091 11 9.5 11C7.29086 11 5.5 9.20914 5.5 7C5.5 4.79086 7.29086 3 9.5 3C11.7091 3 13.5 4.79086 13.5 7Z" stroke="currentcolor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -1290,7 +1290,7 @@ console.log(permissions.get(), 'permissionspermissions')
 										</Badge>
 							</ListItem> : null}
 
-							{access.isOwner || access.isAdmin || access.isEditor ? <ListItem
+							{access.isOwner || access.isAdmin || access.is编辑or ? <ListItem
 								display="flex"
 								alignItems="center"
 								fontSize="md"
@@ -1298,7 +1298,7 @@ console.log(permissions.get(), 'permissionspermissions')
 								onClick={() => {
 									goToStep("integrations");
 								}}
-								className={currentStep === "integrations" ? styles.active : ""}
+								class名称={currentStep === "integrations" ? styles.active : ""}
 							>
 								<svg
 									width="24"
@@ -1330,14 +1330,14 @@ console.log(permissions.get(), 'permissionspermissions')
 				</HStack>
 			</Flex>
 			<AlertDialog
-				isOpen={isDeleteDialogOpen}
+				isOpen={is删除DialogOpen}
 				leastDestructiveRef={cancelRef}
-				onClose={onDeleteDialogClose}
+				on关闭={on删除Dialog关闭}
 			>
 				<AlertDialogOverlay>
 					<AlertDialogContent>
 						<AlertDialogHeader fontSize='lg' fontWeight='bold'>
-							Delete CustomData
+							删除 CustomData
 						</AlertDialogHeader>
 
 						<AlertDialogBody>
@@ -1345,15 +1345,15 @@ console.log(permissions.get(), 'permissionspermissions')
 						</AlertDialogBody>
 
 						<AlertDialogFooter>
-							<Button size="sm" ref={cancelRef} onClick={onDeleteDialogClose}>
-								Cancel
+							<Button size="sm" ref={cancelRef} onClick={on删除Dialog关闭}>
+								取消
 							</Button>
 							<Button size="sm" colorScheme='red'
 								onClick={() => {
-									handleQuestionDelete()
+									handleQuestion删除()
 								}}
 								ml={3}>
-								Delete
+								删除
 							</Button>
 						</AlertDialogFooter>
 					</AlertDialogContent>
@@ -1362,4 +1362,4 @@ console.log(permissions.get(), 'permissionspermissions')
 		</VStack>
 	);
 };
-export default withRouter(EditChatbot);
+export default withRouter(编辑Chatbot);

@@ -25,8 +25,8 @@ import {
 } from 'react-router-dom';
 import { Logo } from '../../components/Logo/Logo';
 import { GOOGLE_AUTH_ID } from '../../config';
-import LoginWithGoogle from '../LoginWithGoogle/LoginWithGoogle';
-export function validateEmailAddress(email: string) {
+import 登录WithGoogle from '../登录WithGoogle/登录WithGoogle';
+export function validate邮箱添加ress(email: string) {
 	return email && !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email);
 }
 interface FormValues {
@@ -36,16 +36,16 @@ interface FormValues {
 interface SignUpProps extends RouteComponentProps {
 	onSignUp: (token: string, redirectTo?: string) => void;
 }
-function validateEmail(value: string) {
+function validate邮箱(value: string) {
 	let error;
 	if (!value) {
 		error = 'Please enter your email.';
-	} else if (validateEmailAddress(value)) {
+	} else if (validate邮箱添加ress(value)) {
 		error = 'Please enter a valid email address.';
 	}
 	return error;
 }
-function validatePassword(value: string) {
+function validate密码(value: string) {
 	let error;
 	if (!value) {
 		error = 'Please enter a password.';
@@ -58,7 +58,7 @@ const SignUp = (props: SignUpProps) => {
 
 	const responseGoogleSuccess = React.useCallback((googleResponse: any) => {
 		console.log('googleResponse', googleResponse)
-		async function googleLogin() {
+		async function google登录() {
 			try {
 				const response: any = await authGoogle({
 					token: googleResponse.access_token,
@@ -78,7 +78,7 @@ const SignUp = (props: SignUpProps) => {
 				});
 			}
 		}
-		googleLogin();
+		google登录();
 	}, [history, props, toast])
 
 	const responseGoogleFailure = React.useCallback((error) => {
@@ -125,18 +125,18 @@ const SignUp = (props: SignUpProps) => {
 						isTruncated
 						mb='12'
 					>
-						Sign up
+						注册
 					</Heading>
 					<Formik
 						initialValues={{ email: '', password: '' }}
-						onSubmit={async (values: FormValues, actions) => {
+						on提交={async (values: FormValues, actions) => {
 							try {
 								const response = await signUp({
 									email: values.email,
 									password: values.password,
-									confirmPassword: values.password,
+									confirm密码: values.password,
 								});
-								actions.setSubmitting(false);
+								actions.set提交ting(false);
 								props.onSignUp(response.data.access);
 								history.push('/dashboard');
 							} catch (error) {
@@ -145,7 +145,7 @@ const SignUp = (props: SignUpProps) => {
 									status: 'error',
 									isClosable: true,
 								});
-								actions.setSubmitting(false);
+								actions.set提交ting(false);
 							}
 						}}
 					>
@@ -154,7 +154,7 @@ const SignUp = (props: SignUpProps) => {
 								<Field
 									type='email'
 									name='email'
-									validate={validateEmail}
+									validate={validate邮箱}
 								>
 									{({ field, form }: any) => (
 										<FormControl
@@ -184,7 +184,7 @@ const SignUp = (props: SignUpProps) => {
 								<Field
 									type='password'
 									name='password'
-									validate={validatePassword}
+									validate={validate密码}
 								>
 									{({ field, form }: any) => (
 										<FormControl
@@ -218,18 +218,18 @@ const SignUp = (props: SignUpProps) => {
 									mt={4}
 									isFullWidth
 									size='lg'
-									isLoading={props.isSubmitting}
+									isLoading={props.is提交ting}
 									isDisabled={
-										props.isSubmitting ||
+										props.is提交ting ||
 										!props.isValid ||
 										!props.dirty
 									}
 									type='submit'
 								>
-									Sign up for free
+									注册 for free
 								</Button>
-								{GOOGLE_AUTH_ID && <div className={styles.googleSingIn}>
-										<LoginWithGoogle buttonText='Sign up with Google' responseGoogleSuccess={responseGoogleSuccess} responseGoogleFailure={responseGoogleFailure}></LoginWithGoogle>
+								{GOOGLE_AUTH_ID && <div class名称={styles.googleSingIn}>
+										<登录WithGoogle buttonText='注册 with Google' responseGoogleSuccess={responseGoogleSuccess} responseGoogleFailure={responseGoogleFailure}></登录WithGoogle>
 									</div>}
 							</Form>
 						)}
@@ -238,7 +238,7 @@ const SignUp = (props: SignUpProps) => {
 						Already have an account?{' '}
 						<Link to='/login'>
 							<Text display='inline' color="gray.700">
-								Sign in
+								登录
 							</Text>
 						</Link>
 					</Text>

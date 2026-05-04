@@ -13,7 +13,7 @@ export const uuidv4 = ()=> {
     );
   }
 
-export function getBrowserName(userAgent: string) {
+export function getBrowser名称(userAgent: string) {
 
   if(!userAgent) return 'Other';
 
@@ -56,8 +56,8 @@ export function getBrowserName(userAgent: string) {
   return 'Other';
 }
 
-export function getLlmModelUsed(modelName?: string) {
-  switch (modelName) {
+export function getLlmModelUsed(model名称?: string) {
+  switch (model名称) {
     case 'gpt-4-0613':
       return 'GPT-4';
     case 'gpt-4-turbo-preview':
@@ -85,10 +85,10 @@ export const chatWidgetDefaultValues = {
 	showReadMore: true,
   showAsPopup: false,
   popupDelay: 3000,
-  collectEmail: false,
+  collect邮箱: false,
   enableHumanChat: false,
-  adminEmail: '',
-  collectEmailText: 'What is your email address?',
+  admin邮箱: '',
+  collect邮箱Text: 'What is your email address?',
   questionExamples: [
     {question: 'How can I contact you?', label: 'Contact'},
   ],
@@ -97,26 +97,26 @@ export const chatWidgetDefaultValues = {
   ],
   welcomeMessage: 'Hello! How can I assist you today?',
   customCSS: '',
-  prompt: 'You are a very enthusiastic chatbot who loves to help people! Your name is {{chatbotName}} and you are designed to respond only based on the given context, outputted in Markdown format.',
+  prompt: 'You are a very enthusiastic chatbot who loves to help people! Your name is {{chatbot名称}} and you are designed to respond only based on the given context, outputted in Markdown format.',
   defaultAnswer: "I don't know how to answer that",
   launcherIcon: { 
     id: 'icon1', 
     svgElement: LauncherIconsSVGs.get('icon1') 
   },
   offlineMsgHeading: "Offline message",
-  offlineMsgDescription: "Please fill out the form below and we will get back to you as soon as possible.",
-  nameFieldLabel: "Name",
+  offlineMsg描述: "Please fill out the form below and we will get back to you as soon as possible.",
+  nameFieldLabel: "名称",
   nameFieldPlaceholder: "Enter your name",
-  emailFieldLabel: "Email",
+  emailFieldLabel: "邮箱",
   emailFieldPlaceholder: "Enter your email",
   msgFieldLabel: "Message",
   msgFieldPlaceholder: "Enter your message",
   requiredFieldMsg: "This field is required",
-  invalidEmailMsg: "Please enter a valid email",
-  formSubmitBtnLabel: "Submit",
-  formSubmitBtnSubmittingText: "Submitting...",
-  formSubmitSuccessMsg: "Your message sent successfully!",
-  formSubmitErrorMsg: "Oops! Something went wrong",
+  invalid邮箱Msg: "Please enter a valid email",
+  form提交BtnLabel: "提交",
+  form提交Btn提交tingText: "提交ting...",
+  form提交SuccessMsg: "Your message sent successfully!",
+  form提交ErrorMsg: "Oops! Something went wrong",
   formSendAgainBtnLabel: "Send again",
   formTryAgainBtnLabel: "Try again",
   model: 'gpt-3.5-turbo'

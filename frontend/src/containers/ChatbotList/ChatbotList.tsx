@@ -13,7 +13,7 @@ import {
 	VStack,
 	Modal,
 	ModalBody,
-	ModalCloseButton,
+	Modal关闭Button,
 	ModalContent,
 	ModalFooter,
 	ModalHeader,
@@ -32,7 +32,7 @@ import { User } from '../../services/appConfig';
 import { CurrentUser } from "../../services/appConfig";
 import { NoDataSubscribeIcon } from "../../components/Icons/noData/NoDataSubscribeIcon";
 import { NoDataProjectIcon } from "../../components/Icons/noData/NoDataProjectIcon";
-import { deleteKnowledgebase, fetchKnowledgebases, generateEmbeddings, updateChatbotName } from "../../services/knowledgebaseService";
+import { deleteKnowledgebase, fetchKnowledgebases, generateEmbeddings, updateChatbot名称 } from "../../services/knowledgebaseService";
 import { SELF_HOST } from "../../config";
 
 let PAID_ONLY = false;
@@ -45,9 +45,9 @@ export const ChatbotList = () => {
 	const toast = useToast();
 	const [chatbotsList, setChatBotList] = React.useState<any>();
 	const [chatbotsLoaded, setChatbotsLoaded] = React.useState<boolean>(false);
-	const [chatbotName, setChatbotName] = React.useState<string>('');
+	const [chatbot名称, setChatbot名称] = React.useState<string>('');
 	const [selectedChatbotId, setSelectedChatbotId] = React.useState<any>();
-	const { isOpen, onOpen, onClose } = useDisclosure();
+	const { isOpen, onOpen, on关闭 } = useDisclosure();
 
 	const [user, setUser] = React.useState<User>(CurrentUser.get());
 	React.useEffect(() => {
@@ -66,7 +66,7 @@ export const ChatbotList = () => {
 	const history = useHistory();
 
 	
-	const [createChatBotLoading, setCreateChatBotLoading] = React.useState({})
+	const [createChatBotLoading, set创建ChatBotLoading] = React.useState({})
 
 	const onMenuItemClick = React.useCallback(
 		async (type, chatbot) => {
@@ -88,7 +88,7 @@ export const ChatbotList = () => {
 				});
 			} else if (type === "rename") {
 				setSelectedChatbotId(chatbot._id);
-				setChatbotName(chatbot.name);
+				setChatbot名称(chatbot.name);
 				onOpen();
 			}
 		},
@@ -97,12 +97,12 @@ export const ChatbotList = () => {
 
 	const handleRename = React.useCallback(async () => {
 		try {
-			await updateChatbotName(selectedChatbotId, chatbotName);
+			await updateChatbot名称(selectedChatbotId, chatbot名称);
 			setChatBotList(chatbotsList?.map((_chatbot) => {
 				if (_chatbot._id === selectedChatbotId) {
 					return {
 						..._chatbot,
-						name: chatbotName
+						name: chatbot名称
 					}
 				}
 				return _chatbot;
@@ -120,8 +120,8 @@ export const ChatbotList = () => {
 				isClosable: true,
 			});
 		}
-		onClose();
-	}, [chatbotName, chatbotsList, onClose, selectedChatbotId, toast]);
+		on关闭();
+	}, [chatbot名称, chatbotsList, on关闭, selectedChatbotId, toast]);
 
 	useEffect(() => {
 		async function fetchData() {
@@ -201,7 +201,7 @@ export const ChatbotList = () => {
 						Train Chat GPT on your website's data and create a chatbot within minutes
 					</Heading>
 					<Link to="/app/create-chatbot">
-						<Button variant='outline' colorScheme='blue' size='md'>Create new chatbot</Button>
+						<Button variant='outline' colorScheme='blue' size='md'>创建 new chatbot</Button>
 					</Link>
 				</Box>
 			</VStack>
@@ -211,11 +211,11 @@ export const ChatbotList = () => {
 	
 	const createChatBot = React.useCallback(async (id) => {
 		try {
-			setCreateChatBotLoading({
+			set创建ChatBotLoading({
 				[id] : true
 			});
 			await generateEmbeddings(id);
-			setCreateChatBotLoading({
+			set创建ChatBotLoading({
 				[id] : false
 			})
 		} catch (error) {}
@@ -286,34 +286,34 @@ export const ChatbotList = () => {
 				<Flex shrink={0} w="100%" justifyContent="space-between">
 					<Heading fontSize="30">Projects</Heading>
 					{user && PAID_ONLY && user?.subscriptionData?.name === 'FREE' ? <Tooltip label={"Upgrade to a paid plan to create chatbots"}>
-						<Button colorScheme='blue' size='md'>Create new chatbot</Button>
+						<Button colorScheme='blue' size='md'>创建 new chatbot</Button>
 					</Tooltip> : <Link to="/app/create-chatbot">
-						<Button colorScheme='blue' size='md'>Create new chatbot</Button>
+						<Button colorScheme='blue' size='md'>创建 new chatbot</Button>
 					</Link>}
 
 				</Flex>
 				<Box width="100%">{getChatbotsList()}</Box>
 			</VStack>
 		</Box>
-			<Modal isOpen={isOpen} onClose={onClose}>
+			<Modal isOpen={isOpen} on关闭={on关闭}>
 				<ModalOverlay />
 				<ModalContent>
 					<ModalHeader>Rename Chatbot</ModalHeader>
-					<ModalCloseButton />
+					<Modal关闭Button />
 					<ModalBody>
 						<FormControl>
 							<Input
-								placeholder="Chatbot Name"
+								placeholder="Chatbot 名称"
 								isRequired
-								value={chatbotName}
-								onChange={(e) => setChatbotName(e.target.value)}
+								value={chatbot名称}
+								onChange={(e) => setChatbot名称(e.target.value)}
 								ref={(input) => {
 									if (input) {
 										input.focus();
 									}
 								}}
 								onKeyDown={(e) => {
-									if (e.key === 'Enter' && chatbotName) {
+									if (e.key === 'Enter' && chatbot名称) {
 										handleRename();
 									}
 								}}
@@ -322,14 +322,14 @@ export const ChatbotList = () => {
 					</ModalBody>
 
 					<ModalFooter>
-						<Button type='reset' colorScheme='blue' mr={3} onClick={onClose}>
-							Cancel
+						<Button type='reset' colorScheme='blue' mr={3} onClick={on关闭}>
+							取消
 						</Button>
 						<Button
 							type='submit'
 							colorScheme='green'
 							onClick={handleRename}
-							disabled={!chatbotName} // Disable the button if chatbotName is empty
+							disabled={!chatbot名称} // Disable the button if chatbot名称 is empty
 						>
 							Rename
 						</Button>

@@ -22,15 +22,15 @@ export const Paginator = ({
 	return (
 
 		<ReactPaginate
-			className={styles.pagination}
+			class名称={styles.pagination}
 			breakLabel="..."
 			nextLabel="Next"
-			containerClassName={styles.container}
-			previousClassName={styles.previous}
-			nextClassName={styles.next}
-			pageClassName={styles.page}
-			activeClassName={styles.active}
-			breakClassName={styles.break}
+			containerClass名称={styles.container}
+			previousClass名称={styles.previous}
+			nextClass名称={styles.next}
+			pageClass名称={styles.page}
+			activeClass名称={styles.active}
+			breakClass名称={styles.break}
 			onPageChange={handlePageChange}
 			pageRangeDisplayed={pageRangeDisplayed}
 			pageCount={pageCount}

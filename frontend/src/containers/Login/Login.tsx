@@ -13,7 +13,7 @@ import {
 	useToast,
 } from '@chakra-ui/react';
 
-import styles from './Login.module.scss'
+import styles from './登录.module.scss'
 
 import { Field, Form, Formik } from 'formik';
 
@@ -26,47 +26,47 @@ import {
 } from 'react-router-dom';
 import { useState } from 'react';
 import { Logo } from '../../components/Logo/Logo';
-import LoginWithGoogle from '../LoginWithGoogle/LoginWithGoogle';
+import 登录WithGoogle from '../登录WithGoogle/登录WithGoogle';
 import { GOOGLE_AUTH_ID } from '../../config';
-export function validateEmailAddress(email: string) {
+export function validate邮箱添加ress(email: string) {
 	return email && !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email);
 }
 interface FormValues {
 	email: string;
 	password: string;
 }
-interface LoginProps extends RouteComponentProps {
-	onLoginIn: (token: string, redirectTo?: string) => void;
+interface 登录Props extends RouteComponentProps {
+	on登录In: (token: string, redirectTo?: string) => void;
 }
-function validateEmail(value: string) {
+function validate邮箱(value: string) {
 	let error;
 	if (!value) {
 		error = 'Please enter your email.';
-	} else if (validateEmailAddress(value)) {
+	} else if (validate邮箱添加ress(value)) {
 		error = 'Please enter a valid email address.';
 	}
 	return error;
 }
-function validatePassword(value: string) {
+function validate密码(value: string) {
 	let error;
 	if (!value) {
 		error = 'Please enter a password.';
 	}
 	return error;
 }
-const Login = (props: LoginProps) => {
+const 登录 = (props: 登录Props) => {
 	const toast = useToast();
 
 	const [isAuthenticated, setIsAuthenticated] = useState(false);
 	const responseGoogleSuccess = React.useCallback((googleResponse: any) => {
-		async function googleLogin() {
+		async function google登录() {
 			try {
 				const response: any = await authGoogle({
 					token: googleResponse.access_token,
 				});
 				const routeState = props.location.state as any;
 				const redirectTo = routeState?.redirectTo || '';
-				props.onLoginIn(
+				props.on登录In(
 					response.data.access,
 					redirectTo
 				);
@@ -84,7 +84,7 @@ const Login = (props: LoginProps) => {
 				});
 			}
 		}
-		googleLogin();
+		google登录();
 	}, [props, toast])
 
 
@@ -139,11 +139,11 @@ const Login = (props: LoginProps) => {
 						isTruncated
 						mb='12'
 					>
-						Sign in
+						登录
 					</Heading>
 					<Formik
 						initialValues={{ email: '', password: '' }}
-						onSubmit={async (values: FormValues, actions) => {
+						on提交={async (values: FormValues, actions) => {
 							try {
 								const response = await logIn({
 									username: values.email,
@@ -151,7 +151,7 @@ const Login = (props: LoginProps) => {
 								});
 								const routeState = props.location.state as any;
 								const redirectTo = routeState?.redirectTo || '';
-								props.onLoginIn(
+								props.on登录In(
 									response.data.access,
 									redirectTo
 								);
@@ -163,7 +163,7 @@ const Login = (props: LoginProps) => {
 									status: 'error',
 									isClosable: true,
 								});
-								actions.setSubmitting(false);
+								actions.set提交ting(false);
 							}
 						}}
 					>
@@ -172,7 +172,7 @@ const Login = (props: LoginProps) => {
 								<Field
 									type='email'
 									name='email'
-									validate={validateEmail}
+									validate={validate邮箱}
 								>
 									{({ field, form }: any) => (
 										<FormControl
@@ -186,7 +186,7 @@ const Login = (props: LoginProps) => {
 												fontSize='sm'
 												htmlFor='email'
 											>
-												Email
+												邮箱
 											</FormLabel>
 											<Input
 												{...field}
@@ -202,7 +202,7 @@ const Login = (props: LoginProps) => {
 								<Field
 									type='password'
 									name='password'
-									validate={validatePassword}
+									validate={validate密码}
 								>
 									{({ field, form }: any) => (
 										<FormControl
@@ -216,7 +216,7 @@ const Login = (props: LoginProps) => {
 												fontSize='sm'
 												htmlFor='password'
 											>
-												Password
+												密码
 											</FormLabel>
 											<InputGroup size='md'>
 												<Input
@@ -239,18 +239,18 @@ const Login = (props: LoginProps) => {
 									mt={4}
 									isFullWidth
 									size='lg'
-									isLoading={props.isSubmitting}
+									isLoading={props.is提交ting}
 									isDisabled={
-										props.isSubmitting ||
+										props.is提交ting ||
 										!props.isValid ||
 										!props.dirty
 									}
 									type='submit'
 								>
-									Sign in
+									登录
 								</Button>
-								{GOOGLE_AUTH_ID && <div className={styles.googleSingIn}>
-									<LoginWithGoogle buttonText='Sign in with Google' responseGoogleSuccess={responseGoogleSuccess} responseGoogleFailure={responseGoogleFailure}></LoginWithGoogle>
+								{GOOGLE_AUTH_ID && <div class名称={styles.googleSingIn}>
+									<登录WithGoogle buttonText='登录 with Google' responseGoogleSuccess={responseGoogleSuccess} responseGoogleFailure={responseGoogleFailure}></登录WithGoogle>
 								</div>}
 							</Form>
 						)}
@@ -261,7 +261,7 @@ const Login = (props: LoginProps) => {
 						</Text>
 						<Link to='/sign-up'>
 							<Text display='inline' color="gray.700">
-								Sign up
+								注册
 							</Text>
 						</Link>
 					</Flex>
@@ -271,4 +271,4 @@ const Login = (props: LoginProps) => {
 	);
 };
 
-export default withRouter(Login);
+export default withRouter(登录);

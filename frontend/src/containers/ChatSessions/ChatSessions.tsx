@@ -14,7 +14,7 @@ import { formatDistance } from "date-fns";
 import { NoDataChatSessions } from "../../components/Icons/noData/NoDataChatSessions";
 import styles from './ChatSessions.module.scss';
 
-import classNames from 'classnames';
+import class名称s from 'classnames';
 import { Paginator } from "../../widgets/Paginator/Paginator";
 
 
@@ -94,45 +94,45 @@ export const ChatSessions = ({
 		<Flex w="100%">
 
 
-			<Box className={styles.listCont} pos="relative">
-				<Box className={styles.listContInner} pos="relative">
-					{isChatLoading && <Box className={styles.loadingCont}><Spinner /></Box>}
+			<Box class名称={styles.listCont} pos="relative">
+				<Box class名称={styles.listContInner} pos="relative">
+					{isChatLoading && <Box class名称={styles.loadingCont}><Spinner /></Box>}
 					{chatData.results.filter(data=>data.firstMessage).map((data) => (
-						<Box className={classNames(styles.listTab, {
+						<Box class名称={class名称s(styles.listTab, {
 							[styles.activeList]: selectedChatData && selectedChatData._id === data._id
 						})} shadow={'xs'} key={data._id} p="3">
 							<Box onClick={() => {
 								setSelectedChatData(data)
 							}}>
-								<Box className={styles.messageTime}>
+								<Box class名称={styles.messageTime}>
 									{getTimeAgo(data.updatedAt)}
 								</Box>
-								<Box className={styles.messageStart}>
+								<Box class名称={styles.messageStart}>
 									{data.firstMessage.q}
 								</Box>
 							</Box>
 						</Box>
 					))}
 				</Box>
-				<Box mt="4" className={styles.pagination}>
+				<Box mt="4" class名称={styles.pagination}>
 					<Paginator onPageChange={handlePageClick} pageRangeDisplayed={5}
 						pageCount={chatData.pages} />
 				</Box>
 			</Box>
-			<Box w="50%" className={styles.chatDetailsCont}>
+			<Box w="50%" class名称={styles.chatDetailsCont}>
 
-				{isLoading && <Box className={styles.loadingCont}><Spinner /></Box>}
+				{isLoading && <Box class名称={styles.loadingCont}><Spinner /></Box>}
 
 				{chatDetails && chatDetails.messages && chatDetails.messages.map((data) => {
 					return <Box key={data.ts}>
 
-						<Box className={classNames(styles.detailsQuestion, styles.detailsItem)}>
-							<div className={styles.detailsItemInner}>
+						<Box class名称={class名称s(styles.detailsQuestion, styles.detailsItem)}>
+							<div class名称={styles.detailsItemInner}>
 								{data.q}
 							</div>
 						</Box>
-						<Box className={classNames(styles.detailsAnswer, styles.detailsItem)}>
-							<div className={styles.detailsItemInner}>
+						<Box class名称={class名称s(styles.detailsAnswer, styles.detailsItem)}>
+							<div class名称={styles.detailsItemInner}>
 								{data.a}
 							</div>
 						</Box>

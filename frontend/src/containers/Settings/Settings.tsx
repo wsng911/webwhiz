@@ -12,13 +12,13 @@ import {
 	Switch as RouterSwitch,
 } from "react-router-dom";
 
-import styles from "./Settings.module.scss";
+import styles from "./设置.module.scss";
 
 
-import { SettingsSubscription } from "../SettingsSubscription/SettingsSubscription";
-import { SettingsGeneral } from "../SettingsGeneral/SettingsGeneral";
+import { 设置Subscription } from "../设置Subscription/设置Subscription";
+import { 设置General } from "../设置General/设置General";
 
-export const Settings = () => {
+export const 设置 = () => {
 	return (
 		<Box
 			w="100%"
@@ -36,21 +36,21 @@ export const Settings = () => {
 					justifyContent="space-between"
 				>
 					<Flex width="100%" mb="8">
-						<Heading fontSize="30">Settings</Heading>
+						<Heading fontSize="30">设置</Heading>
 					</Flex>
 					<Box width="100%" height="300px">
 						<HStack spacing="0" mb="9">
-							<NavLink className={styles.nav} activeClassName={styles.activeNav} to="/app/settings/subscription/">Subscription</NavLink>
-							<NavLink className={styles.nav} activeClassName={styles.activeNav} to="/app/settings/general/">General</NavLink>
+							<NavLink class名称={styles.nav} activeClass名称={styles.activeNav} to="/app/settings/subscription/">Subscription</NavLink>
+							<NavLink class名称={styles.nav} activeClass名称={styles.activeNav} to="/app/settings/general/">General</NavLink>
 						</HStack>
 						<RouterSwitch>
 							<Route path="/app/settings/subscription/">
-								<SettingsSubscription />
+								<设置Subscription />
 							</Route>
 							<Route path="/app/settings/general/">
-								<SettingsGeneral />
+								<设置General />
 							</Route>
-							<SettingsSubscription />
+							<设置Subscription />
 						</RouterSwitch>
 					</Box>
 				</Flex>
